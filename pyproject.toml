@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lula-engine"
+version = "0.1.0"
+description = "LuLa: bilingual shadow sculpture reconstruction"
+requires-python = ">=3.11,<3.12"
+dependencies = ["numpy", "pillow", "scipy", "trimesh", "scikit-image", "fast-simplification"]
+
+[tool.setuptools.packages.find]
+where = ["engine"]
+include = ["lula*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

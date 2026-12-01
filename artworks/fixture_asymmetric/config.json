@@ -1,0 +1,8 @@
+{
+  "id": "fixture_asymmetric",
+  "title": "Synthetic fixture: asymmetric",
+  "synthetic": "asymmetric",
+  "spacing_m": 0.1,
+  "z_min_m": 1.0,
+  "wall_distance_m": 1.5
+}

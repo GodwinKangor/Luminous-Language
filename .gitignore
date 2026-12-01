@@ -1,0 +1,19 @@
+# Portable toolchain and environments
+/.tools/
+/.venv/
+node_modules/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Regenerable output (see README)
+/artworks/*/build/
+/renders/*
+/exhibition/dist/
+*.blend1
+
+# Secrets and machine-local configuration
+.env
+.env.*
+config.local.json
