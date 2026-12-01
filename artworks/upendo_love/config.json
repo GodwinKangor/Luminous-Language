@@ -1,0 +1,12 @@
+{
+  "id": "upendo_love",
+  "title": "UPENDO / LOVE",
+  "swahili": "UPENDO",
+  "english": "LOVE",
+  "typography": {"cap_rows": 128, "overshoot": "keep"},
+  "spacing_m": 0.005,
+  "z_min_m": 1.0,
+  "wall_distance_m": 1.5,
+  "light_a": "+Y",
+  "light_b": "-X"
+}
