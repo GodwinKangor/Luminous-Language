@@ -5,8 +5,8 @@ one light and its English translation under another. The shadows come from opaqu
 geometry and light transport. There are no text overlays, projected textures or
 swapped objects.
 
-**Status: foundation, typography and orthogonal projection proof of concept.**
-Meshes, Blender shadows, film and website do not exist yet. See
+**Status: three bilingual sculptures made of movable crystal pieces, with real, measured
+Cycles shadows and morph plans between them.** The film and website do not exist yet. See
 [docs/PROGRESS.md](docs/PROGRESS.md) for what has actually been run.
 
 ## Reproduce the baseline (Windows 10/11, PowerShell)
@@ -16,9 +16,11 @@ Meshes, Blender shadows, film and website do not exist yet. See
 powershell -ExecutionPolicy Bypass -File scripts\setup.ps1 -FetchPython
 powershell -ExecutionPolicy Bypass -File scripts\test.ps1
 powershell -ExecutionPolicy Bypass -File scripts\reconstruct.ps1
+powershell -ExecutionPolicy Bypass -File scripts\build.ps1 artworks\upendo_love\config.json
+powershell -ExecutionPolicy Bypass -File scripts\validate_shadow.ps1 upendo_love
 ```
 
-If you already have Python 3.11, drop `-FetchPython`. Expected: 66 tests pass, then
+If you already have Python 3.11, drop `-FetchPython`. Expected: 172 tests pass, then
 the report below. `fixture_incompatible` is meant to fail to cover its target.
 
 | Artwork | Grid (x, y, z) | Swahili IoU | English IoU | Uncoverable pixels |
@@ -33,6 +35,68 @@ These compare voxel projections with target masks. They are **not** rendered-sha
 scores: near-perfect values here follow from the construction
 ([docs/MATH.md](docs/MATH.md)) and say little about the final image.
 
+### Crystal sculptures (current)
+
+All three artworks share one room: wall A at y = 3 m, wall B at x = -3 m. Each sculpture
+is a set of separate pieces, one GLB node each, so the website can move them. The
+`crystals` form is made of flat slanted slabs (facets), not cubes.
+
+| Artwork | Pieces | Triangles | GLB | Mesh IoU A / B | Rendered IoU A / B | Seams |
+|---|---|---|---|---|---|---|
+| UPENDO / LOVE | 187 | 15,264 | 0.25 MB | 1.0000 / 1.0000 | 0.9989 / 0.9988 | none |
+| TUMAINI / HOPE | 198 | 13,428 | 0.24 MB | 1.0000 / 0.9986 | 0.9991 / 0.9978 | none |
+| UHURU / FREEDOM | 225 | 16,332 | 0.26 MB | 1.0000 / 0.9992 | 0.9991 / 0.9984 | none |
+
+HOPE and FREEDOM cannot reach 1.0: their O rises above every Swahili letter (MATH.md).
+Rendered IoU is at a 0.1 degree sun; all wrong-sculpture controls were rejected.
+
+Same pieces in other forms, for comparison (UPENDO / LOVE): voxel blades 177,614 triangles
+(3.61 MB); solid boxes 11,436 triangles (0.32 MB) but they read as cubes.
+
+Morph plans (`morph_to_<id>.json`): UPENDO/LOVE to TUMAINI/HOPE moves 187 pieces and splits
+11; TUMAINI/HOPE to UHURU/FREEDOM moves 198 and splits 27; UHURU/FREEDOM to UPENDO/LOVE
+moves 187 and merges 38.
+
+### Earlier UPENDO / LOVE sculptures
+
+From the December 1 runs before the shared room. Not rebuilt since; `build --only` keeps only
+the variants it is given in the manifest.
+
+Scores come from the triangles of the exported GLB files, rasterised at 4x.
+
+| Variant | Voxels | Of hull | Parts | Triangles | GLB | UPENDO IoU | LOVE IoU |
+|---|---|---|---|---|---|---|---|
+| `hull` | 21,814,413 | 100% | 24 | 38,332 | 0.80 MB | 1.0000 | 1.0000 |
+| `letters` | 5,842,056 | 26.78% | 6 | 11,392 | 0.24 MB | 1.0000 | 1.0000 |
+| `letters_smooth` | 5,842,056 | 26.78% | 6 | 60,000 | 1.08 MB | 0.9965 | 0.9953 |
+| `ribbon` | 1,550,005 | 7.11% | 62 | 254,030 | 5.07 MB | 1.0000 | 1.0000 |
+| **`scatter`** (chosen) | 1,246,248 | 5.71% | 340 | 24,042 | 0.49 MB | 1.0000 | 1.0000 |
+| `scatter_overlap0` | 875,831 | 4.01% | 424 | 22,034 | 0.45 MB | 1.0000 | 1.0000 |
+| `scatter_overlap2` | 1,688,730 | 7.74% | 337 | 25,436 | 0.52 MB | 1.0000 | 1.0000 |
+| `scatter_fine` | 528,779 | 2.42% | 1,358 | 30,930 | 0.63 MB | 1.0000 | 1.0000 |
+
+For `letters_smooth`, voxels and parts describe the volume before smoothing.
+
+### Rendered shadows of `scatter` (earlier)
+
+Cycles, OptiX, 128 samples, linear light, with and without the sculpture, 4 render pixels
+per mask pixel, shadow = under half of the unshadowed light.
+
+| Case | UPENDO IoU | LOVE IoU | Interior leaking (worst wall) |
+|---|---|---|---|
+| **Main: 0.1 degree sun** | **0.9989** | **0.9983** | 0% |
+| 0 degree sun | 1.0000 | 1.0000 | 0% |
+| 0.25 degree sun | 0.9965 | 0.9949 | 0% |
+| 0.53 degree sun (about the real Sun) | 0.9946 | 0.9913 | 0.52% |
+| 1 degree sun | 0.9900 | 0.9844 | 9.24% |
+| Main with 4 light bounces | 0.9989 | 0.9984 | 0% |
+| Control: sculpture mirrored | 0.5251 | 0.4099 | |
+| Control: moved half a voxel (2.5 mm) | 0.9832 | 0.9834 | |
+| Control: sculpture removed | 0.0000 | 0.0000 | |
+
+Only `scatter`, `scatter_overlap0`, `scatter_overlap2` and the fixture's `ribbon` have been
+rendered. The bright interior leaks of `scatter_overlap0` make it a kept failure case.
+
 ## Commands
 
 | Task | Command |
@@ -40,8 +104,12 @@ scores: near-perfect values here follow from the construction
 | Set up | `scripts\setup.ps1 [-FetchPython] [-FetchBlender]` |
 | Test | `scripts\test.ps1 [pytest arguments]` |
 | Reconstruct | `scripts\reconstruct.ps1 [config.json ...]` |
+| Build and validate sculptures | `scripts\build.ps1 <config.json> [--only names]` |
+| Check Blender import, clay previews | `scripts\variant_preview.ps1 <artwork id>` |
 | Verify Cycles devices | `scripts\blender_preview.ps1 -DeviceCheck` |
-| Blender scene preview | Phase 4; the script stops with a message |
+| Plan a morph | `.venv\Scripts\python.exe -m lula morph <build dir> <build dir>` |
+| Measure real shadows | `scripts\validate_shadow.ps1 <artwork id> [-Variant name] [-Cases main,sun_0.25]` |
+| Gallery-corner stills and .blend | `scripts\corner_preview.ps1 <artwork id>` |
 | Web development | `scripts\web_dev.ps1`, Phase 6; the script stops with a message |
 | Experiments | `.venv\Scripts\python.exe experiments\<name>.py` |
 
@@ -52,7 +120,7 @@ Executable paths can be set with `LULA_PYTHON` and `LULA_BLENDER`, or in an untr
 
 `artworks/<id>/config.json` is the source. `reconstruct` writes masks, projections,
 comparison images, `occupancy.npz` and `manifest.json` to `artworks/<id>/build/`, which
-is not in Git. In comparison images grey is correct, red is unwanted shadow and blue
+is not in Git. `build` adds PLY (Z up) and GLB (Y up) meshes in `build/variants/`. In comparison images grey is correct, red is unwanted shadow and blue
 is missing shadow.
 
 ## Layout

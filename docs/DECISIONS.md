@@ -14,6 +14,21 @@
 | 10 | Undefined metrics are `None` | An empty comparison is not a perfect score |
 | 11 | Render with OptiX | Verified on this GPU. See PROJECT.md |
 | 12 | No CuPy or GPU compute in the engine | The hull takes milliseconds; profiling does not justify it |
+| 13 | UPENDO / LOVE is the hero artwork | Chosen by the artist; fully coverable |
+| 14 | The artist makes all commits and pushes | Requested December 1 |
+| 15 | Merged rectangles instead of raw voxel faces | Exact silhouette and volume; 38k triangles for a 22M-voxel hull. Leaves T-junctions, so the surface is geometrically closed but not edge-manifold; watch for hairline cracks in rendering |
+| 16 | Own triangle silhouette code for validation | Standard fill routines approximate edges; intervals at sample points are exact |
+| 17 | Trimesh for files, scikit-image and fast-simplification for the smooth style | Not needed for the exact block meshes |
+| 18 | `scatter` is the sculpture | Chosen by the artist: abstract, and the words come as a surprise |
+| 19 | One voxel of overlap | Removes all measured light seams for about 9% more triangles |
+| 20 | Suns at 0.1 degrees | Sharp, with no seams; 0.25 degrees is the softest setting without leaks |
+| 21 | Light A warm, light B cool in previews | Provisional art direction; measurements use white light |
+| 22 | Main view shows both words at once | Chosen by the artist |
+| 23 | Crystal pieces replace `scatter` | Artist wants non-cubic pieces that can move for other words |
+| 24 | Facet form | Flat exact slabs: 12x fewer triangles than voxel blades at 128 rows |
+| 25 | One shared room, walls at y = 3 m and x = -3 m | Pieces can morph between artworks without walls moving |
+| 26 | Curated set plus a live playground | Chosen by the artist. Playground results are not Blender-verified; the page must say so |
+| 27 | Morph between pairs | Chosen by the artist; plan is data, playback is the viewer's |
 
 ## Profiling behind decision 8 (UHURU / FREEDOM)
 
@@ -27,6 +42,7 @@ Single runs of `experiments/profile_resolution.py`, not averages.
 
 ## Open
 
-- Commit identity and push authorization.
-- First hero artwork.
+- Gallery materials, light colours and camera language.
+- Node.js LTS for the website and the TypeScript port (portable copy in `.tools/`, as with Python).
+- Morph playback: how pieces blend shape while they travel.
 - Portable Node.js LTS and FFmpeg, needed before December 10.

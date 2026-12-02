@@ -1,5 +1,137 @@
 # Progress
 
+## December 1, 2026: crystal pieces, shared room, morph plans
+
+### Commands run and results
+
+| Command | Result |
+|---|---|
+| `scripts\build.ps1 <config> --only crystals crystals_blade crystals_solid`, three artworks | All accepted from the exported triangles |
+| `python -m lula morph` for the three pairs, both directions where listed in README | Plans written |
+| `scripts\validate_shadow.ps1` on all three artworks | All accepted, no seams, controls rejected |
+| `scripts\variant_preview.ps1 upendo_love` | Facet, blade and solid GLBs import correctly |
+| `scripts\corner_preview.ps1` on all three | Stills and .blend files |
+| `python -m pytest -q` | 172 passed, 40.1 s |
+
+### Checking the tests
+
+13 deliberate defects in pieces and morph. 3 survived at first: the pairing loop stopping
+once Swahili was covered, a reversed slant, and one extra voxel of growth. Tests were added
+for each; all 13 are now caught.
+
+### Found along the way
+
+- My first "crystals" were mostly boxes: inside thick strokes, the hull in a box is a box.
+- Voxel blades fixed the look but cost 177,614 triangles. Flat facets give the same look,
+  exactly, with 15,264.
+- `validate_shadow.ps1 -Cases` took only the first value; fixed (comma-separated now).
+- Facet renders show small isolated bright points up to 5.5% light inside letters; the
+  share of leaking interior pixels stays at 0.0% to four decimals, within the rule.
+
+### Not done
+
+TypeScript port and live playground, morph playback, website, film. `scatter` and the other
+earlier variants were not rebuilt in the shared room.
+
+### Next
+
+1. Portable Node.js LTS (needs the artist's go-ahead, as with Python and Blender).
+2. TypeScript port of masks, hull shadows, pairing and facets, checked against Python output.
+3. First browser view: one artwork, both lights, then a morph.
+
+
+## December 1, 2026: real shadows (first part of Phases 4 and 5)
+
+### Commands run and results
+
+| Command | Result |
+|---|---|
+| `scripts\validate_shadow.ps1 fixture_asymmetric` | Accepted, IoU 1.0000 / 1.0000; controls rejected |
+| `scripts\validate_shadow.ps1 upendo_love` | Accepted, IoU 0.9989 / 0.9983, no seams; controls rejected |
+| same with `-Variant scatter_overlap0` | **Not accepted**: 2.0% / 1.8% of the interior leaks light |
+| same with `-Variant scatter_overlap2` | Same IoU to 0.0001 and no seams; not needed |
+| `scripts\corner_preview.ps1 upendo_love` | Three 1080p stills and a .blend |
+| `scripts\variant_preview.ps1 upendo_love` | All 8 variants import correctly |
+| `python -m pytest -q` | 138 passed, 38.4 s |
+
+Validation renders took about 50 s in total for one sculpture (28 images).
+
+`scatter_overlap2` was rendered before the seam rule was added to acceptance; its measured
+seam values satisfy the rule.
+
+### Checking the tests
+
+12 deliberate defects in the scoring code. 11 were caught at first; one that accepted a
+single bad wall survived until a test was added. All 12 are now caught. In addition, the
+renders themselves include three wrong-sculpture controls.
+
+### Found along the way
+
+- Light seams between cubes, invisible to IoU. Fixed with overlap; see MATH.md.
+- A low camera hides the words behind the sculpture. The preview camera was raised.
+
+### Changed files
+
+New: `blender/lula_blender.py`, `shadow_validation.py`, `corner_preview.py`;
+`engine/lula/shadow.py`; `scripts/validate_shadow.ps1`, `corner_preview.ps1`;
+`tests/test_shadow.py`. Changed: `build.py`, `cli.py`, `pipeline.py`,
+`blender/variant_preview.py`, two artwork configs, docs.
+
+### Not done
+
+Cinematic scene, animation, render-time benchmarks on final settings, film, website. GLB
+shadows have not been rendered in Blender; the GLB matches the PLY by import check and by
+triangle silhouette only.
+
+### Next
+
+1. Artist reviews the corner look.
+2. Cinematic scene with materials, light animation and cameras; representative benchmarks.
+3. Portable Node.js LTS for the web gallery and FFmpeg for the film.
+
+
+## December 1, 2026: sparse variants and mesh export (Phase 2 and Phase 3)
+
+### Commands run and results
+
+| Command | Result |
+|---|---|
+| `scripts\setup.ps1` with the extended lockfile | Passed |
+| `scripts\test.ps1 -q` | 119 passed, 37.8 s |
+| `scripts\build.ps1` on UPENDO / LOVE and the asymmetric fixture | All 8 variants accepted; numbers in README |
+| `scripts\variant_preview.ps1` on both | All 8 PLY and GLB pairs import correctly into Blender 4.5.17 (OptiX) |
+
+### Checking the tests
+
+22 deliberate defects were inserted in the new code. The suite first caught 21. The
+survivor mirrored the GLB y axis: save and load share one matrix and the fixture is centred
+on y = 0, so the round trip hid it. A test against literal file coordinates now catches it,
+and the Blender import check was confirmed to catch it independently. All 22 are caught.
+
+### Found along the way
+
+- The `scatter` repair crashed at the top row of the grid; fixed.
+- `ribbon` is the heaviest mesh (254,030 triangles) because its surfaces are stepped.
+- Smoothing keeps IoU above 0.995 but does not fully remove the stair-steps on curves.
+
+### Changed files
+
+New: `engine/lula/sparse.py`, `mesh.py`, `build.py`; `blender/variant_preview.py`;
+`scripts/build.ps1`, `variant_preview.ps1`; `tests/test_sparse.py`, `test_mesh.py`.
+Changed: `cli.py`, `pipeline.py`, two artwork configs, `requirements.*`, `pyproject.toml`,
+all docs.
+
+### Not done
+
+Rendered shadows, Blender scene, film, website. Clay previews have no walls or projection
+lights and are not evidence about shadows. Word meshes were built only for UPENDO / LOVE.
+
+### Next
+
+1. The artist chooses a variant.
+2. Blender optical validation scene: asymmetric fixture first, then the chosen variant.
+
+
 ## December 1, 2026: Phase 0, Phase 1, projection proof of concept
 
 ### Commands run and results
@@ -38,12 +170,7 @@ Everything in the repository is new; it was empty before this session.
 ### Not done
 
 Sparse variant, meshes, Blender sculpture scene, rendered shadows, film and website.
-Nothing has been committed, pushed or deployed.
-
-### Blockers
-
-Commit identity: the machine's global Git user does not match the owner of the remote.
-See DECISIONS.md, "Open".
+Nothing had been committed, pushed or deployed at that point.
 
 ### Next
 

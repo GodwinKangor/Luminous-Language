@@ -44,9 +44,12 @@ not representative of the final gallery, so it must not be used to estimate film
 - [x] Phase 0: inspection, scaffold, documentation, scripts
 - [x] Phase 1: masks, coordinate conventions, orientation tests
 - [x] Proof of concept: hull, projections and metrics on synthetic shapes and words
-- [ ] **Review checkpoint 1 (current)**
-- [ ] Dec 2-3: sparse variant, exposed-face mesh export
-- [ ] Dec 4-6: first sculpture, Blender shadow validation
+- [x] Review checkpoint 1
+- [x] Sparse variants, exposed-face mesh export, triangle validation
+- [x] UPENDO / LOVE variant chosen: `scatter`
+- [x] Blender shadow validation (planned Dec 4-6)
+- [x] Crystal pieces (facets), shared room, three artworks shadow-verified, morph plans
+- [ ] **Port piece generation to TypeScript for the live playground (current)**
 - [ ] Dec 7-9: more artworks, scene development, render benchmarks
 - [ ] Dec 10-12: web gallery, film renders, editing
 - [ ] Dec 13-14: polish, technical report, deployment, final checks
@@ -59,10 +62,12 @@ accessible website and a polished film. Stretch goals are cut before any of thes
 
 | Risk | Effect | Response |
 |---|---|---|
-| Lab machine is wiped or reassigned; nothing is pushed | Total loss | Authorize pushing to the remote; keep a second copy |
-| Maximal hull looks like a dense slab, not a sculpture | Weak artwork | Build the sparse variant next and art-direct it before Blender polish |
+| Lab machine is wiped or reassigned | Loss of unpushed work | The artist pushes regularly; keep a second copy |
+| Live playground words are not Blender-verified | Unverified shadows shown | Port is checked against Python output; the page says what is verified |
+| Morph shape blending looks poor | Weak transitions | Prototype early in the browser; fall back to dissolve |
+| Soft light leaks between cubes | Visible seams | Resolved at 0.25 degrees or less with overlap; keep film lights within that |
 | Word pairs are wide and shallow (UHURU / FREEDOM is 3.7 x 5.0 x 0.66 m at 5 mm) | Awkward framing | Test tall framing and wall distances early; UPENDO / LOVE is the most balanced |
-| Maximal hull has 22-38 million voxels | Heavy meshes for the web | Sparse variant, face merging, measured triangle budgets |
+| Mesh weight on the web | Slow loading | Resolved so far: 0.24-5.07 MB per variant, uncompressed |
 | Hairline M slits are 1-2 voxels wide | Slits blur shut in shadow | Check rendered shadows; choose another typeface if needed |
 | Grid IoU is mistaken for shadow quality | Misleading claim | Mesh and rendered metrics stay separate, and null until measured |
 | Node and FFmpeg are missing | Blocks the website and video | Portable copies before Dec 10 |

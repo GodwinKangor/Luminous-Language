@@ -79,11 +79,74 @@ The informative measurements are the mesh silhouette and the rendered shadow.
 - **Aliasing.** The thin slits in M close into a spurious hole at `cap_rows = 64`. The
   engine compares each mask's parts and holes with the 8x raster and reports changes.
 
-## Planned: sparse variant (Phase 2)
+## Sparse sculptures
 
-In row z with a columns in A and b columns in B, choosing voxels is choosing edges of the
-complete bipartite graph K(a, b) so that every vertex is covered. The minimum edge cover
-has **max(a, b)** edges, so this count is provably optimal per row for a feasible row. Which minimum
-cover is chosen is free, and that freedom is where the sculpture can be composed.
-Adjacency, thickness and negative-space objectives are heuristics with no optimality
-claim.
+**Minimum.** In row z with a columns in A and b columns in B, choosing voxels is choosing
+edges of the complete bipartite graph K(a, b) so that every vertex is touched. The minimum
+edge cover has **max(a, b)** edges, so the sum over z of max(a, b) is a true lower bound and
+`ribbon` without thickening meets it. UPENDO / LOVE: 69,109 voxels against 21,814,413 in the
+hull. A test confirms the bound by exhaustive search on small rows.
+
+**Freedom.** If C covers everything the hull V covers and C <= S <= V, then S casts the same
+two shadows as V. Projection is monotone, so S can neither lose nor gain shadow. Thickening
+a cover inside the hull is therefore always safe, and the whole range between C and V is
+available for composition. `certify` checks both conditions on every variant.
+
+| Variant | Construction | Claim |
+|---|---|---|
+| `ribbon` | Order-preserving minimum cover, then thickened | Minimum voxels before thickening |
+| `letters` | Fewest (letter of A) x (letter of B) blocks | Minimum block count, by enumeration |
+| `scatter` | Seeded random pairing of cells in each band, then repaired | Heuristic, not minimal |
+
+For UPENDO / LOVE, `letters` keeps 6 of 24 blocks. 60 choices tie; the one kept avoids
+following the diagonal, which is an aesthetic choice.
+
+## Crystal pieces
+
+The grid is cut into bands of 16 rows. In each band, each word's ink columns are split at
+letter strokes into segments at most 40 voxels wide. A piece pairs one Swahili segment
+with one English segment. Pairs start from a seeded random one-to-one pairing; then the
+pair covering the most uncovered (segment, row) cells is added until none remain. Every
+coverable row of every segment ends up covered. The piece count is not proven minimal.
+
+**Facets.** Inside a piece, row z has runs of Swahili ink and runs of English ink. Runs
+are paired in order (or in reverse, for the other slant), and each pair gets one flat
+parallelogram from corner to corner of the rectangle the two runs span. Seen along light
+A it covers exactly the Swahili run; seen along light B exactly the English run; every
+point of it has ink from both words in that row, so it is inside the hull. Identical
+consecutive rows become one prism of 12 triangles. Each piece extends 1 voxel beyond its
+segments and band (the overlap that prevents seams), still using only real ink rows.
+
+Facets have no voxel form. They are checked only from their triangles: mesh silhouettes
+and Blender renders. `certify` does not apply to them.
+
+**Morphs.** All artworks share one room, so piece centres are comparable. Pieces are
+matched by minimum total squared travel (Hungarian algorithm); extra pieces split from or
+merge into their nearest partner. Pieces change shape during a morph, so playback must
+blend shapes; that is left to the viewer.
+
+## Mesh silhouettes
+
+`silhouette` projects an exported file's triangles with the manifest matrix and samples
+them at sub-pixel centres. It uses no voxel data. Block meshes must match the hull's own
+score exactly or they are rejected. Smoothed meshes change the outline and must reach the
+configured IoU.
+
+## Rendered shadows
+
+Each wall is rendered in linear light with and without the sculpture; their ratio is the
+fraction of light kept. Each measuring camera agrees with the manifest matrix to within
+0.0001 mask pixels. A margin of 8 mask pixels catches stray shadow outside the word.
+
+**Seams.** A Sun of angular diameter w blurs an edge by about w x distance: 1.7 mm per metre
+at 0.1 degrees. Neighbouring pixels covered by cubes at different depths blur by different
+amounts, so light leaks along their shared edge. Perfect IoU hides this. `scatter_overlap0`
+scored 0.9989 / 0.9984 while 2.0% / 1.8% of the letter interior leaked, up to 43% light.
+Growing every fragment one voxel inside the hull (`overlap: 1`) overlaps neighbours without
+changing the ideal shadow, and brings the leak to 0. Acceptance therefore also requires at
+most 0.1% leaking interior pixels (over 5% light, at least 3 mask pixels from the outline),
+and requires the controls to score worse. The 7-row fixture is too small to have an interior,
+so its seam value is undefined and not tested.
+
+**Limits.** Keep the light at 0.25 degrees or less. At 0.53 degrees more overlap does not
+help enough, because some places have no hull left to grow into.
