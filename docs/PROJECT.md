@@ -50,7 +50,9 @@ not representative of the final gallery, so it must not be used to estimate film
 - [x] Blender shadow validation (planned Dec 4-6)
 - [x] Crystal pieces (facets), shared room, three artworks shadow-verified, morph plans
 - [x] TypeScript port, first website with real shadows, morphs and live playground
-- [ ] **Gallery design, accessibility pass, film (current)**
+- [x] Gallery page: sections, traced rays, still-image fallback without WebGL
+- [ ] **Film: cinematic scene, animation, render benchmarks (current)**
+- [ ] Artist statement; full accessibility review; phone measurements; deployment
 - [ ] Dec 7-9: more artworks, scene development, render benchmarks
 - [ ] Dec 10-12: web gallery, film renders, editing
 - [ ] Dec 13-14: polish, technical report, deployment, final checks

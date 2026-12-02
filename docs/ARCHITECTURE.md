@@ -13,8 +13,17 @@ Items in brackets are not built yet.
 |---|---|
 | `exhibition/src/engine/sculpt.ts` | TypeScript port of the facet crystals; exact shadow self-check |
 | `exhibition/src/engine/rasterize.ts` | Words to masks with the browser's text renderer |
+| `exhibition/src/engine/aim.ts` | Light angles; affine map between wall coordinates and the world |
+| `exhibition/src/engine/mirror.ts` | Reflection, mirror placement rules, motorised turn search |
+| `exhibition/src/engine/mirrorPieces.ts` | Mirror plates and blockers: light budget, row planning, side choice |
 | `exhibition/src/engine/morph.ts` | Hungarian matching for live morphs |
 | `exhibition/src/scene/` | Room, calibrated lights, pieces, morph playback |
+| `exhibition/src/scene/rayTrace.ts`, `Rays.tsx` | Parallel rays cast against the real triangles |
+| `exhibition/src/scene/beamMask.ts` | Shader patch: reflected light only inside the mirror's beam |
+| `exhibition/src/scene/reflectionPass.ts` | Per-frame picture of lit reflecting faces, with crack-filling closing |
+| `exhibition/src/scene/materials.ts` | Matte, polished, frosted and glass, with their shadow strengths |
+| `exhibition/src/sections/` | Collection, Process, Research, About; numbers come from `index.json` |
+| `exhibition/src/content.ts` | Words that are not measurements, including the artist statement |
 | `exhibition/src/validate/` | In-browser shadow measurement (`?validate=`) |
 | `exhibition/scripts/validate-web.mjs` | Drives installed Chrome, collects scores and screenshots |
 | `engine/lula/web.py` | Exports only artworks whose meshes and rendered shadows were accepted |

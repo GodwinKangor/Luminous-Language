@@ -6,8 +6,9 @@ geometry and light transport. There are no text overlays, projected textures or
 swapped objects.
 
 **Status: three bilingual sculptures made of movable crystal pieces, with real, measured
-Cycles shadows, and a first website with real-time shadows, morphs and a live playground.**
-The film does not exist yet; the website is a first working version, not the final gallery. See
+Cycles shadows, and a gallery website with real-time shadows, movable coloured flashlights
+(two; one with a mirror; or one with mirror pieces, which writes one word in shadow and the
+other in light) that make the pieces rebuild, four materials, traced light rays, morphs and a live playground.** The film does not exist yet. See
 [docs/PROGRESS.md](docs/PROGRESS.md) for what has actually been run.
 
 ## Reproduce the baseline (Windows 10/11, PowerShell)
@@ -26,7 +27,7 @@ powershell -ExecutionPolicy Bypass -File scripts\web_dev.ps1
 The website steps need the three crystal artworks built, validated and morph-planned first
 (see PROGRESS.md for the exact commands).
 
-If you already have Python 3.11, drop `-FetchPython`. Expected: 174 Python tests and 13 TypeScript tests pass, then
+If you already have Python 3.11, drop `-FetchPython`. Expected: 178 Python tests and 47 TypeScript tests pass, then
 the report below. `fixture_incompatible` is meant to fail to cover its target.
 
 | Artwork | Grid (x, y, z) | Swahili IoU | English IoU | Uncoverable pixels |
@@ -74,6 +75,15 @@ way as in Blender: linear light, with and without the sculpture, 2 render pixels
 | TUMAINI / HOPE | 1.0000 | 0.9986 | none | rejected |
 | UHURU / FREEDOM | 1.0000 | 0.9992 | none | rejected |
 | MAJI / WATER, built live in the browser | 0.9985 | 1.0000 | none | rejected |
+| UPENDO / LOVE, lights turned 25° / -20°, rebuilt in the browser | 1.0000 | 1.0000 | none | rejected |
+| UHURU / FREEDOM, lights turned -35° / 35°, rebuilt in the browser | 0.9944 | 0.9953 | none | rejected |
+| MAJI / WATER, lights turned -30° / 30°, built live | 0.9985 | 1.0000 | none | rejected |
+| One light + mirror: UPENDO / LOVE straight; at 20° | 1.0000 | 1.0000 | none | rejected |
+| One light + mirror: UHURU / FREEDOM (mirror turned itself 1°) | 1.0000 | 0.9992 | none | rejected |
+| One light + mirror: TUMAINI / HOPE at -15°; MAJI / WATER at 10° | 1.0000 / 0.9985 | 0.9986 / 1.0000 | none | rejected |
+| Mirror pieces, UPENDO in shadow, LOVE in light (straight; at 20°) | 1.0000; 1.0000 | 1.0000; 0.9999 | ≤ 0.01% | rejected |
+| Mirror pieces, FREEDOM in shadow, UHURU in light | 0.9977 | 0.9992 | none | rejected |
+| Mirror pieces, TUMAINI / HOPE at -25°; MAJI / WATER live | 1.0000; 0.9985 | 0.9985; 1.0000 | ≤ 0.03% | rejected |
 
 Browser shadows score higher than Cycles because a shadow map has no sun disc, so edges are
 hard. MAJI loses 60 pixels that its letters' overshoot cannot cast; the page says so.

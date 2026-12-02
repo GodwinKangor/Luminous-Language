@@ -34,6 +34,24 @@
 | 30 | Curated pieces come from the Python build, live pieces from the TS port | Curated ones are Blender-verified; the port is checked against the Python validator |
 | 31 | Shadow maps 8192 x 2048, PCF | Covers the room width at about 0.8 mm per texel; measured exact in Chrome |
 | 32 | Morph: outgoing shape shrinks while the incoming one grows on the same path | Shapes differ between pairs; this lands every piece exactly |
+| 33 | Rays traced against the real triangles, drawn parallel | Shows the method honestly; Sun light has no cone |
+| 34 | Page sections use only exported pipeline images and measured numbers | No illustrations standing in for results |
+| 35 | Artist statement left empty until the artist writes it | It must be the artist's own words; the page shows nothing until then |
+| 36 | No film section until a film exists | An empty placeholder would mislead reviewers |
+| 37 | PowerShell scripts force an upper-case drive letter | Vitest loaded its runner twice from `c:\` vs `C:\` paths and every suite failed |
+| 38 | Flashlights are large parallel beams that swing level, up to ±35° | Keeps every sculpture exact; point lights or raised lights would not |
+| 39 | Pieces rebuild 0.4 s after a light is let go | The visitor sees the words break while moving, then the pieces repair them |
+| 40 | Words slide along the walls with the light; the sculpture stays centred | It is how real shadows behave, and keeps the sculpture in the room |
+| 41 | See-through materials weaken the shadow by a fixed factor | Shadow maps cannot let partial light through; stated on the page |
+| 42 | Only matte at straight lights is labelled as verified | Everything else is built or shaded in the browser and says so |
+| 43 | One-light mode uses a flat mirror | The only way one source casts two different words while keeping one sculpture for both |
+| 44 | Fixed mirror links the beams (b = -a - 2 tau) | Swinging the one source moves both words, which is the point of one source |
+| 45 | Motorised mount turns the mirror only when it must | Some angles leave no room in a corner; the page says when it turned |
+| 46 | Reflected beam limited in the wall shader | A directional light would otherwise light the whole wall; reflected light cannot |
+| 47 | Mirror pieces write one word in light | The only way for pieces to cast a second word from one source; a beam cannot be narrowed, so the word with less ink becomes light |
+| 48 | Reflected light is computed from the geometry each frame | Painting the target word would fake the result |
+| 49 | Morphological closing on the reflection picture | Fills rendering cracks between abutting plates; ray tests prove there are no physical gaps |
+| 50 | Blockers scattered between reflected beams | In one slab they spelled the shadow word in mid-air |
 
 ## Profiling behind decision 8 (UHURU / FREEDOM)
 
@@ -49,4 +67,5 @@ Single runs of `experiments/profile_resolution.py`, not averages.
 
 - Gallery materials, light colours and camera language.
 - Morph playback: how pieces blend shape while they travel.
+- Artist statement and name for the About section (`exhibition/src/content.ts`).
 - Portable Node.js LTS and FFmpeg, needed before December 10.

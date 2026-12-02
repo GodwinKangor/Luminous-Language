@@ -1,5 +1,124 @@
 # Progress
 
+## December 1, 2026: mirror pieces
+
+### Commands run and results
+
+| Command | Result |
+|---|---|
+| Per-row light budget on four pairs | Word of light must be the one with less ink: UPENDO/LOVE and TUMAINI/HOPE light the English; UHURU/FREEDOM and MAJI/WATER the Swahili |
+| `npm test` | 47 passed, including ray tests of both walls at four source angles and a bounce test |
+| `scripts\web_validate.ps1 -Screens` | 34 of 34 wall measurements pass in Chrome, 10 with mirror pieces; controls rejected |
+| UI test | Source held at +18°: both words break; released: rebuilt in 23 ms, 3 cells of light reported dark |
+| `python -m pytest -q` | 178 passed |
+
+### Found along the way
+
+- Rendering cracks where mirror plates meet: 1.9% of lit pixels up to 20% dim. Fixed with a
+  3 x 3 closing on the reflection picture; now at most 0.04%.
+- A ray test sampled exactly on row boundaries and grazed flat faces; it now samples off the
+  lattice. Another landed exactly on a cell corner; it now accepts either neighbour there.
+- The black blockers stood in one slab and spelled "NDO" in mid-air. They are now spread
+  between the reflected beams; a test checks they use many depths.
+
+### Not verified
+
+Mirror pieces are measured in the browser only, not rendered in Blender.
+
+
+## December 1, 2026: one light and a mirror
+
+### Commands run and results
+
+| Command | Result |
+|---|---|
+| `npm test` | 38 passed: reflection, placement rules at five angle pairs, motorised turn search, rays from a mirror |
+| `scripts\web_validate.ps1 -Screens` | 24 of 24 wall measurements pass in Chrome, 10 of them with one light and a mirror; controls rejected |
+| UI test, one light | Source held at -20°: reflected beam at +20°, both words broken; released: rebuilt in 27 ms |
+| Probe of the UHURU / FREEDOM case | The mirror turned itself to make room: built for a = 0°, b = 2° |
+
+### What exists
+
+- Setup choice: Two lights, or One light + mirror. With one light: flashlight angle, colour,
+  brightness, and a mirror turn slider; the page shows the reflected beam's angle.
+- The reflected beam lights only a band of the English wall; the mirror casts its own
+  shadow on the Swahili wall beside the word; rays bounce off the mirror.
+
+### Found along the way
+
+- A sweep showed which angle and turn combinations leave room for the mirror in the corner;
+  it led to the motorised mount.
+- three.js uses the viewer's camera layers for a shadow pass unless the shadow camera has a
+  non-zero layer of its own; the reflected light needed a private layer so the mirror did not
+  shade its own reflection.
+
+### Not verified
+
+One-light results are measured in the browser only, not rendered in Blender.
+
+
+## December 1, 2026: movable flashlights and materials
+
+### Commands run and results
+
+| Command | Result |
+|---|---|
+| `npm test` (via `scripts\web_validate.ps1`) | 26 passed, including the aimed-light ray test |
+| `scripts\web_validate.ps1 -Screens` | 14 of 14 wall measurements pass, including three aimed cases; controls rejected |
+| UI test in the same run | Slider held at +29°, words broken; released, rebuilt in 21 ms |
+| `python -m pytest -q` | 178 passed |
+
+### What exists
+
+- Two large flashlights in the room. Drag one, or use its angle slider, to swing its beam
+  up to ±35°; colour and brightness per light; Reset lights.
+- While a light moves the sculpture stays still and the words break; 0.4 s after it is let
+  go the sculpture is rebuilt in the browser for the new angles and the pieces morph there.
+- Materials: matte, polished metal, frosted, glass, each with a note on what is approximated.
+
+### Found along the way
+
+- `<output>` inside a `<label>` took the label from the angle slider, leaving the slider
+  without an accessible name; the browser test caught it.
+- Float32 ray endpoints needed a 1e-5 tolerance in the ray test.
+- Flashlights were drawn outside the default view; moved closer.
+
+
+## December 1, 2026: light rays and the gallery page
+
+### Commands run and results
+
+| Command | Result |
+|---|---|
+| `scripts\variant_preview.ps1` for TUMAINI / HOPE and UHURU / FREEDOM | Clay views for the Process section |
+| `python -m lula export-web` (3 builds) | Adds stills and process images; 1.6 MB in total |
+| `scripts\web_validate.ps1 -Screens` | 17 TypeScript tests pass; 8 of 8 wall measurements pass; 8 of 8 images load |
+| `python -m pytest -q` | see final line of this entry |
+
+### What exists
+
+- Rays: parallel lattice per light, cast against the real triangles; bright where a piece stops
+  the ray, faint where it reaches the wall. The stopped rays spell the word in the air before
+  the sculpture. Tests check stopping points and parallelism against a known cube.
+- Page: sticky navigation; Exhibition (canvas with controls beside it, not over it);
+  Collection (Blender stills); Process (masks, clay render, measured shadow, comparison);
+  Research (Blender scores, controls, what is standard, limits); About (credits).
+- No WebGL: a Blender still replaces the canvas (`?webgl=0` to test).
+- Reduced motion: no ray pulse, instant morphs, no smooth scrolling.
+
+### Found along the way
+
+- `rays.ts` and `Rays.tsx` collide on Windows (case-insensitive files); renamed `rayTrace.ts`.
+- Every Vitest suite failed when run from a `c:\` path; fixed by forcing `C:\` in the scripts.
+- Full-page screenshots skipped lazy images; the script now scrolls and fails on broken images.
+- Word masks were shown at different scales; now equal heights.
+
+### Not done
+
+Artist statement (needs the artist's words), film, phone measurements, full accessibility
+review with a screen reader, deployment.
+
+
 ## December 1, 2026: website foundation and live playground
 
 ### Commands run and results
