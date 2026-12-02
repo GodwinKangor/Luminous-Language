@@ -3,10 +3,45 @@
   "title": "UHURU / FREEDOM",
   "swahili": "UHURU",
   "english": "FREEDOM",
-  "typography": {"cap_rows": 128, "overshoot": "keep"},
+  "typography": {
+    "cap_rows": 128,
+    "overshoot": "keep"
+  },
   "spacing_m": 0.005,
   "z_min_m": 1.0,
-  "wall_distance_m": 1.5,
+  "walls_m": {
+    "a": 3.0,
+    "b": -3.0
+  },
   "light_a": "+Y",
-  "light_b": "-X"
+  "light_b": "-X",
+  "sculpture": "crystals",
+  "variants": {
+    "crystals": {
+      "base": "crystals",
+      "form": "facet",
+      "band": 16,
+      "max_width": 40,
+      "thickness": 2,
+      "seed": 7,
+      "overlap": 1
+    },
+    "crystals_blade": {
+      "base": "crystals",
+      "form": "blade",
+      "band": 16,
+      "max_width": 40,
+      "thickness": 1,
+      "seed": 7,
+      "overlap": 1
+    },
+    "crystals_solid": {
+      "base": "crystals",
+      "form": "solid",
+      "band": 16,
+      "max_width": 40,
+      "seed": 7,
+      "overlap": 1
+    }
+  }
 }

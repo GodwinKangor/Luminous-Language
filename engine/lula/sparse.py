@@ -83,11 +83,13 @@ def _best(vol, fixed, cand, z, fixed_axis):
     pad = np.zeros(len(cand), int)
     n0, n1, nz = vol.shape
     for d0, d1, dz in ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1)):
+        k = z + dz
+        if not 0 <= k < nz:
+            continue
         x, y = (fixed, cand) if fixed_axis == 0 else (cand, fixed)
         i = np.broadcast_to(x + d0, cand.shape)
         j = np.broadcast_to(y + d1, cand.shape)
-        k = z + dz
-        ok = (i >= 0) & (i < n0) & (j >= 0) & (j < n1) & (0 <= k < nz)
+        ok = (i >= 0) & (i < n0) & (j >= 0) & (j < n1)
         pad[ok] += vol[i[ok], j[ok], k]
     return int(np.argmax(pad))
 

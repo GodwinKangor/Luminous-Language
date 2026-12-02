@@ -103,6 +103,30 @@ def save(mesh: trimesh.Trimesh, stem: Path) -> dict:
             "glb_axes": "Y up, metres; world (x, y, z) stored as (x, z, -y)"}
 
 
+def save_pieces(parts, stem: Path):
+    """Write the merged pieces as stem.ply and each piece as a GLB node.
+
+    `parts` is a list of (name, world-space mesh). In the GLB every node is
+    translated to its piece centre and holds the piece in local coordinates, so a
+    viewer can move pieces independently. Returns (merged mesh, file record).
+    """
+    merged = trimesh.util.concatenate([m for _, m in parts])
+    ply, glb = stem.with_suffix(".ply"), stem.with_suffix(".glb")
+    ply.write_bytes(trimesh.exchange.ply.export_ply(merged, vertex_normal=False))
+    scene = trimesh.Scene()
+    for name, m in parts:
+        c = m.bounds.mean(0)
+        local = trimesh.Trimesh((m.vertices - c) @ TO_Y_UP.T, m.faces, process=False)
+        t = np.eye(4)
+        t[:3, 3] = TO_Y_UP @ c
+        scene.add_geometry(local, node_name=name, geom_name=name, transform=t)
+    glb.write_bytes(trimesh.exchange.gltf.export_glb(scene, include_normals=False))
+    return merged, {"ply": ply.name, "ply_bytes": ply.stat().st_size, "ply_axes": "Z up, metres",
+                    "glb": glb.name, "glb_bytes": glb.stat().st_size,
+                    "glb_axes": "Y up, metres; one node per piece, translated to its centre",
+                    "pieces": len(parts)}
+
+
 def load_world(path: Path) -> trimesh.Trimesh:
     """Read a PLY or GLB back into Z-up world coordinates."""
     m = trimesh.load(path, force="mesh", process=False)

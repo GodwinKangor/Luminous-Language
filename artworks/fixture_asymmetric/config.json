@@ -4,5 +4,7 @@
   "synthetic": "asymmetric",
   "spacing_m": 0.1,
   "z_min_m": 1.0,
-  "wall_distance_m": 1.5
+  "wall_distance_m": 1.5,
+  "sculpture": "ribbon",
+  "variants": {"hull": {"base": "hull"}, "ribbon": {"base": "ribbon"}}
 }

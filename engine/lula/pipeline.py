@@ -21,11 +21,13 @@ from .typography import REPO, TypeSettings, rasterize_pair
 
 SCHEMA_VERSION = "0.1.0"
 CONFIG_KEYS = {"id", "title", "swahili", "english", "typography", "spacing_m",
-               "z_min_m", "wall_distance_m", "light_a", "light_b", "synthetic"}
+               "z_min_m", "wall_distance_m", "light_a", "light_b", "synthetic", "variants", "sculpture", "walls_m"}
 
 
 def load_config(path: Path) -> dict:
     cfg = json.loads(Path(path).read_text(encoding="utf-8"))
+    if "walls_m" in cfg and "wall_distance_m" in cfg:
+        raise ValueError(f"{path}: give walls_m or wall_distance_m, not both")
     unknown = set(cfg) - CONFIG_KEYS
     if unknown:
         raise ValueError(f"{path}: unknown keys {sorted(unknown)}")
@@ -69,6 +71,24 @@ def git_state() -> dict:
     rev, status = git("rev-parse", "--verify", "HEAD"), git("status", "--porcelain")
     return {"commit": rev.stdout.strip() if rev.returncode == 0 else None,
             "dirty": bool(status.stdout.strip()) if status.returncode == 0 else None}
+
+
+def wall_distance(cfg: dict, key: str, frame) -> float:
+    """Gap between the grid and wall `key`.
+
+    With "walls_m" every artwork shares one room: the walls sit at fixed world
+    coordinates (A on the y axis, B on the x axis), so pieces can morph between
+    artworks without the walls moving.
+    """
+    if "walls_m" not in cfg:
+        return cfg.get("wall_distance_m", 1.0)
+    lo, hi = frame.grid.bounds
+    k = int(np.argmax(np.abs(frame.d)))
+    coord = float(cfg["walls_m"][key])
+    gap = coord - hi[k] if frame.d[k] > 0 else lo[k] - coord
+    if gap <= 0:
+        raise ValueError(f"wall {key} at {coord} m is inside the sculpture")
+    return float(gap)
 
 
 def reconstruct(mask_a, mask_b, cfg: dict) -> dict:
@@ -119,7 +139,7 @@ def run(config_path: Path, out_dir: Path | None = None) -> dict:
         "world_convention": "right-handed, Z up, metres",
         "grid": {"shape_xyz": list(r["grid"].shape), "spacing_m": r["grid"].spacing,
                  "bounds_min_m": lo.tolist(), "bounds_max_m": hi.tolist()},
-        "projections": {k: f.describe(cfg.get("wall_distance_m", 1.0))
+        "projections": {k: f.describe(wall_distance(cfg, k, f))
                         for k, f in r["frames"].items()},
         "feasibility": r["feasibility"],
         "metrics": {"occupancy_projection": r["metrics"],

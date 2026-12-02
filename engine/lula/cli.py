@@ -5,6 +5,7 @@ import argparse
 import sys
 from pathlib import Path
 
+from . import build, morph, shadow
 from .pipeline import run
 from .typography import REPO
 
@@ -36,7 +37,31 @@ def main(argv=None) -> int:
     rec = sub.add_parser("reconstruct", help="run one or more artwork configs")
     rec.add_argument("configs", nargs="*", type=Path, help="default: every artworks/*/config.json")
     rec.add_argument("--out", type=Path, help="output folder (single config only)")
+    bld = sub.add_parser("build", help="reconstruct, then export and validate the variants")
+    bld.add_argument("config", type=Path)
+    bld.add_argument("--only", nargs="+", help="variant names")
+    bld.add_argument("--out", type=Path)
+    shd = sub.add_parser("score-shadow", help="score Blender shadow renders")
+    shd.add_argument("build_dir", type=Path)
+    shd.add_argument("variant")
+    mor = sub.add_parser("morph", help="match the pieces of two built artworks")
+    mor.add_argument("source", type=Path, help="build folder")
+    mor.add_argument("target", type=Path, help="build folder")
+    mor.add_argument("--variant", default="crystals")
     args = p.parse_args(argv)
+    if args.cmd == "morph":
+        plan = morph.write(args.source, args.target, args.variant)
+        print(f"{plan['source']} -> {plan['target']}: {plan['summary']}")
+        return 0
+    if args.cmd == "score-shadow":
+        record = shadow.evaluate(args.build_dir, args.variant)
+        shadow.report(record)
+        return 0 if record["accepted"] else 2
+    if args.cmd == "build":
+        manifest = build.build(args.config, args.only, args.out)
+        report(manifest)
+        build.report(manifest)
+        return 0 if all(v["accepted"] for v in manifest["geometry_variants"].values()) else 2
     configs = args.configs or sorted((REPO / "artworks").glob("*/config.json"))
     if args.out and len(configs) != 1:
         p.error("--out needs exactly one config")
