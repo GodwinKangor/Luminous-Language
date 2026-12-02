@@ -37,7 +37,11 @@ jobs:
           cache: npm
           cache-dependency-path: exhibition/package-lock.json
       - name: Check the exported data is present
-        run: test -f public/data/index.json || { echo "exhibition/public/data is missing: run lula export-web and commit it"; exit 1; }
+        run: |
+          if [ ! -f public/data/index.json ]; then
+            echo "exhibition/public/data is missing - run lula export-web and commit it"
+            exit 1
+          fi
       - run: npm ci
       - run: npm test
       - run: npm run build
