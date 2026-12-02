@@ -39,6 +39,16 @@ function Find-Blender {
     Find-Tool 'LULA_BLENDER' 'blender' (Join-Path $Tools 'blender-4.5.17-windows-x64\blender.exe') 'blender'
 }
 
+function Find-Node {
+    Find-Tool 'LULA_NODE' 'node' (Join-Path $Tools 'node-v26.14.0-win-x64\node.exe') 'node'
+}
+
+function Use-Node {
+    $node = Find-Node
+    if (-not $node) { throw 'Node.js not found. Set LULA_NODE or run setup.ps1 -FetchNode.' }
+    $env:PATH = (Split-Path $node) + ';' + $env:PATH
+}
+
 function Assert-Venv {
     if (-not (Test-Path $VenvPython)) { throw 'No .venv found. Run scripts\setup.ps1 first.' }
 }
