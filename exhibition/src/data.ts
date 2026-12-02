@@ -1,6 +1,9 @@
 import * as THREE from 'three'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
+import { bounds as frameBounds, makeFrame, STRAIGHT, type Frame, type Room } from './engine/aim'
+import type { MirrorPieceResult, Role, ShadowSide } from './engine/mirrorPieces'
 import type { BuiltPiece, Mask } from './engine/sculpt'
+import { markMirror } from './scene/reflectionPass'
 
 export interface Projection {
   light_direction: [number, number, number]
@@ -46,6 +49,10 @@ export interface PieceSet {
   centres: THREE.Vector3[]
   geometries: THREE.BufferGeometry[]
   bounds: { min: [number, number, number]; max: [number, number, number] } // world, Z up
+  frame: Frame // lattice placement and the light angles it was built for
+  verified: boolean // Blender-verified curated build
+  /** Mirror-piece sculptures: each piece's role, which wall gets the shadow word, the mirrors' normal. */
+  mirrorPieces?: { roles: Role[]; shadowSide: ShadowSide; normal: [number, number] }
   masks?: { a: Mask; b: Mask }
 }
 
@@ -88,7 +95,7 @@ function flat(geometry: THREE.BufferGeometry) {
 
 const glbCache = new Map<string, Promise<PieceSet>>()
 
-export function loadArtworkSet(art: Artwork): Promise<PieceSet> {
+export function loadArtworkSet(art: Artwork, room: Room): Promise<PieceSet> {
   if (!glbCache.has(art.id)) {
     glbCache.set(art.id, new GLTFLoader().loadAsync(art.glb).then(gltf => {
       const byName = new Map<string, THREE.Mesh>()
@@ -105,20 +112,38 @@ export function loadArtworkSet(art: Artwork): Promise<PieceSet> {
         centres: meshes.map(m => new THREE.Vector3().setFromMatrixPosition(m.matrixWorld)),
         geometries: meshes.map(m => flat(m.geometry.clone())),
         bounds: { min: art.grid.bounds_min_m, max: art.grid.bounds_max_m },
+        frame: makeFrame(art.grid.shape_xyz[0], art.grid.shape_xyz[1], art.grid.shape_xyz[2], art.grid.spacing_m, art.grid.bounds_min_m[2], STRAIGHT, room),
+        verified: true,
       }
     }))
   }
   return glbCache.get(art.id)!
 }
 
-export function liveSet(key: string, pieces: BuiltPiece[], bounds: PieceSet['bounds'], masks: { a: Mask; b: Mask }): PieceSet {
+export function liveSet(key: string, pieces: BuiltPiece[], frame: Frame, masks: { a: Mask; b: Mask }): PieceSet {
   return {
-    key, names: pieces.map(p => `piece_${p.id}`), masks, bounds,
+    key, names: pieces.map(p => `piece_${p.id}`), masks, frame, bounds: frameBounds(frame), verified: false,
     centres: pieces.map(p => new THREE.Vector3(...p.centre)),
     geometries: pieces.map(p => {
       const g = new THREE.BufferGeometry()
       g.setAttribute('position', new THREE.BufferAttribute(p.positions, 3))
       return flat(g)
     }),
+  }
+}
+
+export function mirrorPieceSet(key: string, res: MirrorPieceResult, masks: { a: Mask; b: Mask }): PieceSet {
+  return {
+    key, masks, frame: res.frame, bounds: frameBounds(res.frame), verified: false,
+    names: res.pieces.map(p => `${p.role}_${p.id}`),
+    centres: res.pieces.map(p => new THREE.Vector3(...p.centre)),
+    geometries: res.pieces.map(p => {
+      const g = new THREE.BufferGeometry()
+      g.setAttribute('position', new THREE.BufferAttribute(p.positions, 3))
+      const f = flat(g)
+      markMirror(f, p.role === 'mirror')
+      return f
+    }),
+    mirrorPieces: { roles: res.pieces.map(p => p.role), shadowSide: res.shadowSide, normal: res.mirrorNormal },
   }
 }

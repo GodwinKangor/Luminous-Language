@@ -10,6 +10,8 @@
  * pieces differ in detail from the curated builds; the method is the same.
  */
 
+import { makeFrame, STRAIGHT, voxelToWorld, type Aim, type Frame, type Room } from './aim'
+
 export interface Mask {
   rows: number
   cols: number
@@ -19,6 +21,8 @@ export interface Mask {
 export interface SculptOptions {
   spacing: number // metres per voxel
   zMin: number // height of the grid's bottom, metres
+  aim?: Aim // light angles; straight-on when omitted
+  room?: Room
   band: number
   maxWidth: number
   seed: number
@@ -225,15 +229,20 @@ export function facetRows(S: Shadows, p: PieceBox, grow: number, tau: number): P
   return rows.flatMap(r => r.quads.map(quad => ({ z0: r.z0, z1: r.z1, quad })))
 }
 
-/** Closed, outward triangles (Y up, metres) for a list of prisms. */
-export function prismTriangles(prisms: Prism[], origin: [number, number, number], s: number): Float32Array {
+export const DEFAULT_ROOM: Room = { wallA: 3, wallB: -3 }
+
+/**
+ * Closed, outward triangles (Y up, metres) for a list of prisms. The lattice maps
+ * to the world by an affine map with positive determinant, so winding survives.
+ */
+export function prismTriangles(prisms: Prism[], frame: Frame): Float32Array {
   const out = new Float32Array(prisms.length * 12 * 9)
   let o = 0
   const put = (u: number, v: number, z: number) => {
-    // world (x, y, z) -> three (x, z, -y)
-    out[o++] = origin[0] + u * s
-    out[o++] = origin[2] + z * s
-    out[o++] = -(origin[1] + v * s)
+    const [x, y, h] = voxelToWorld(frame, u, v, z)
+    out[o++] = x // world (x, y, z) -> three (x, z, -y)
+    out[o++] = h
+    out[o++] = -y
   }
   for (const { z0, z1, quad } of prisms) {
     let q = quad.slice()
@@ -252,19 +261,15 @@ export function prismTriangles(prisms: Prism[], origin: [number, number, number]
   return out
 }
 
-export function gridOrigin(S: Shadows, opt: SculptOptions): [number, number, number] {
-  return [(-S.nx * opt.spacing) / 2, (-S.ny * opt.spacing) / 2, opt.zMin]
-}
-
 /** Masks in, movable pieces out. */
-export function sculpt(A: Mask, B: Mask, opt: SculptOptions): { shadows: Shadows; pieces: BuiltPiece[] } {
+export function sculpt(A: Mask, B: Mask, opt: SculptOptions): { shadows: Shadows; pieces: BuiltPiece[]; frame: Frame } {
   const S = hullShadows(A, B)
-  const origin = gridOrigin(S, opt)
+  const frame = makeFrame(S.nx, S.ny, S.nz, opt.spacing, opt.zMin, opt.aim ?? STRAIGHT, opt.room ?? DEFAULT_ROOM)
   const pieces: BuiltPiece[] = []
   for (const box of pieceBoxes(S, opt)) {
     const prisms = facetRows(S, box, opt.overlap, opt.thickness)
     if (!prisms.length) continue
-    const tris = prismTriangles(prisms, origin, opt.spacing)
+    const tris = prismTriangles(prisms, frame)
     const lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity]
     for (let i = 0; i < tris.length; i++) {
       lo[i % 3] = Math.min(lo[i % 3], tris[i])
@@ -274,7 +279,7 @@ export function sculpt(A: Mask, B: Mask, opt: SculptOptions): { shadows: Shadows
     for (let i = 0; i < tris.length; i++) tris[i] -= centre[i % 3]
     pieces.push({ id: pieces.length, box, prisms, centre, positions: tris })
   }
-  return { shadows: S, pieces }
+  return { shadows: S, pieces, frame }
 }
 
 /**

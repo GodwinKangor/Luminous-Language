@@ -48,7 +48,8 @@ input { background: #18181a; color: var(--ink); border: 1px solid #4a4744; paddi
 .steps { list-style: none; padding: 0; margin: 0; }
 .steps li { margin-bottom: 2.5rem; max-width: 60rem; }
 .steps img { margin-top: 1rem; border: 1px solid var(--line); }
-.pair { display: grid; gap: 0.75rem; }
+.pair { display: grid; gap: 0.75rem; justify-items: start; }
+.pair img { height: clamp(4rem, 9vw, 8rem); width: auto; max-width: 100%; object-fit: contain; object-position: left; }
 .pixel { image-rendering: pixelated; }
 .table-wrap { overflow-x: auto; }
 table { border-collapse: collapse; font-variant-numeric: tabular-nums; min-width: 40rem; }
@@ -64,3 +65,11 @@ thead th { color: var(--muted); font-size: 0.8rem; }
   .viewport { height: 62vh; }
   nav { gap: 0.2rem 0.9rem; }
 }
+.light { flex-direction: column; flex-wrap: nowrap; gap: 0.3rem; }
+.row { flex-direction: row; align-items: center; justify-content: space-between; gap: 0.6rem; flex: none; }
+.row span, .row > label { min-width: 5.5rem; }
+.row output { min-width: 2.8rem; text-align: right; }
+.row input[type='range'] { flex: 1; accent-color: var(--ink); padding: 0; }
+.row input[type='color'] { width: 3rem; height: 1.7rem; padding: 0; border: 1px solid #4a4744; background: none; }
+output { color: var(--ink); font-variant-numeric: tabular-nums; }
+button.small { font-size: 0.8rem; margin-bottom: 1rem; }

@@ -2,6 +2,10 @@
 Set-StrictMode -Version 2
 $ErrorActionPreference = 'Stop'
 $Root = Split-Path -Parent $PSScriptRoot
+# Vitest loads modules twice if the drive letter's case differs between paths
+# (c:\ vs C:\), so always work from an upper-case drive letter.
+$Root = $Root.Substring(0, 1).ToUpper() + $Root.Substring(1)
+Set-Location $Root
 $Tools = Join-Path $Root '.tools'
 $VenvPython = Join-Path $Root '.venv\Scripts\python.exe'
 
