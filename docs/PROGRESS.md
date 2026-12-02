@@ -1,5 +1,55 @@
 # Progress
 
+## December 1, 2026: website foundation and live playground
+
+### Commands run and results
+
+| Command | Result |
+|---|---|
+| Node.js 26.14.0 LTS download | SHA-256 matched nodejs.org SHASUMS256.txt; extracted to `.tools/` |
+| `npm install` (now `npm ci` in setup.ps1) | 109 packages, 0 known vulnerabilities, install scripts disabled |
+| `python -m lula morph` for the three missing directions | Plans written; all six directions exist |
+| `python -m lula export-web` (3 builds) | 3 artworks, 6 morphs |
+| `npm test` | 13 passed |
+| `python -m pytest -q` | 174 passed, 41.2 s, including the TypeScript cross-check |
+| `scripts\setup.ps1` | Passed, including `npm ci` |
+| `scripts\web_validate.ps1 -Screens` | All 8 wall measurements pass in Chrome, controls rejected; screenshots written |
+
+Build all three crystal artworks before the website commands:
+
+```powershell
+foreach ($a in 'upendo_love','tumaini_hope','uhuru_freedom') {
+  .\scripts\build.ps1 artworks\$a\config.json --only crystals
+  .\scripts\validate_shadow.ps1 $a
+}
+# then: .venv\Scripts\python.exe -m lula morph <from build dir> <to build dir>, for each ordered pair
+```
+
+### What exists
+
+- `exhibition/`: one page with the gallery corner, both lights, Swahili-only and English-only
+  light, the three curated sculptures, morphs between them, and a form that builds a sculpture
+  from any two words of 1-12 letters A-Z in the browser (142 ms for MAJI / WATER).
+- Curated sculptures say they are verified in Blender; live ones say they are not.
+- `?validate=` mode measures the page's own shadows; `?morph=a,b&t=0.5` freezes a morph.
+
+### Found along the way
+
+- An ambiguous selector in the screenshot script, the playground status being cleared when
+  the morph ended, and an absolute font path that would break hosting in a subfolder; fixed.
+
+### Not done
+
+Gallery sections (Exhibition, Collection, Process, Research, About), film embed, full
+accessibility and reduced-motion review, mobile measurements, deployment, FFmpeg, film.
+
+### Next
+
+1. Artist review of the first website.
+2. Gallery design and content sections.
+3. Film: scene, animation, render benchmarks.
+
+
 ## December 1, 2026: crystal pieces, shared room, morph plans
 
 ### Commands run and results

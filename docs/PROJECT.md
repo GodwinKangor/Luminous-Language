@@ -49,7 +49,8 @@ not representative of the final gallery, so it must not be used to estimate film
 - [x] UPENDO / LOVE variant chosen: `scatter`
 - [x] Blender shadow validation (planned Dec 4-6)
 - [x] Crystal pieces (facets), shared room, three artworks shadow-verified, morph plans
-- [ ] **Port piece generation to TypeScript for the live playground (current)**
+- [x] TypeScript port, first website with real shadows, morphs and live playground
+- [ ] **Gallery design, accessibility pass, film (current)**
 - [ ] Dec 7-9: more artworks, scene development, render benchmarks
 - [ ] Dec 10-12: web gallery, film renders, editing
 - [ ] Dec 13-14: polish, technical report, deployment, final checks
@@ -70,5 +71,7 @@ accessible website and a polished film. Stretch goals are cut before any of thes
 | Mesh weight on the web | Slow loading | Resolved so far: 0.24-5.07 MB per variant, uncompressed |
 | Hairline M slits are 1-2 voxels wide | Slits blur shut in shadow | Check rendered shadows; choose another typeface if needed |
 | Grid IoU is mistaken for shadow quality | Misleading claim | Mesh and rendered metrics stay separate, and null until measured |
-| Node and FFmpeg are missing | Blocks the website and video | Portable copies before Dec 10 |
+| FFmpeg is missing | Blocks the video | Portable copy before Dec 10 |
+| 8192-pixel shadow maps on phones | Slow or failing pages | Measure on a phone; lower map size on small screens |
+| 336 kB gzipped script | Slower first load | Split the bundle when the gallery is designed |
 | Film render time is unknown | Missed deadline | Benchmark representative frames by Dec 9; shorter cut as fallback |

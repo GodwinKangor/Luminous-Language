@@ -29,6 +29,11 @@
 | 25 | One shared room, walls at y = 3 m and x = -3 m | Pieces can morph between artworks without walls moving |
 | 26 | Curated set plus a live playground | Chosen by the artist. Playground results are not Blender-verified; the page must say so |
 | 27 | Morph between pairs | Chosen by the artist; plan is data, playback is the viewer's |
+| 28 | Node.js 26.14.0 LTS, portable in `.tools/` | Same approach as Python and Blender; SHA-256 checked |
+| 29 | Vite, React 19, React Three Fiber, drei, Three.js r187; npm scripts disabled | Static site; `ignore-scripts` limits install-time code |
+| 30 | Curated pieces come from the Python build, live pieces from the TS port | Curated ones are Blender-verified; the port is checked against the Python validator |
+| 31 | Shadow maps 8192 x 2048, PCF | Covers the room width at about 0.8 mm per texel; measured exact in Chrome |
+| 32 | Morph: outgoing shape shrinks while the incoming one grows on the same path | Shapes differ between pairs; this lands every piece exactly |
 
 ## Profiling behind decision 8 (UHURU / FREEDOM)
 
@@ -43,6 +48,5 @@ Single runs of `experiments/profile_resolution.py`, not averages.
 ## Open
 
 - Gallery materials, light colours and camera language.
-- Node.js LTS for the website and the TypeScript port (portable copy in `.tools/`, as with Python).
 - Morph playback: how pieces blend shape while they travel.
 - Portable Node.js LTS and FFmpeg, needed before December 10.

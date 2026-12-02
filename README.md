@@ -6,21 +6,27 @@ geometry and light transport. There are no text overlays, projected textures or
 swapped objects.
 
 **Status: three bilingual sculptures made of movable crystal pieces, with real, measured
-Cycles shadows and morph plans between them.** The film and website do not exist yet. See
+Cycles shadows, and a first website with real-time shadows, morphs and a live playground.**
+The film does not exist yet; the website is a first working version, not the final gallery. See
 [docs/PROGRESS.md](docs/PROGRESS.md) for what has actually been run.
 
 ## Reproduce the baseline (Windows 10/11, PowerShell)
 
 ```powershell
 # From the repository root. Nothing is installed outside this folder.
-powershell -ExecutionPolicy Bypass -File scripts\setup.ps1 -FetchPython
+powershell -ExecutionPolicy Bypass -File scripts\setup.ps1 -FetchPython -FetchNode
 powershell -ExecutionPolicy Bypass -File scripts\test.ps1
 powershell -ExecutionPolicy Bypass -File scripts\reconstruct.ps1
 powershell -ExecutionPolicy Bypass -File scripts\build.ps1 artworks\upendo_love\config.json
 powershell -ExecutionPolicy Bypass -File scripts\validate_shadow.ps1 upendo_love
+powershell -ExecutionPolicy Bypass -File scripts\web_validate.ps1 -Screens
+powershell -ExecutionPolicy Bypass -File scripts\web_dev.ps1
 ```
 
-If you already have Python 3.11, drop `-FetchPython`. Expected: 172 tests pass, then
+The website steps need the three crystal artworks built, validated and morph-planned first
+(see PROGRESS.md for the exact commands).
+
+If you already have Python 3.11, drop `-FetchPython`. Expected: 174 Python tests and 13 TypeScript tests pass, then
 the report below. `fixture_incompatible` is meant to fail to cover its target.
 
 | Artwork | Grid (x, y, z) | Swahili IoU | English IoU | Uncoverable pixels |
@@ -56,6 +62,21 @@ Same pieces in other forms, for comparison (UPENDO / LOVE): voxel blades 177,614
 Morph plans (`morph_to_<id>.json`): UPENDO/LOVE to TUMAINI/HOPE moves 187 pieces and splits
 11; TUMAINI/HOPE to UHURU/FREEDOM moves 198 and splits 27; UHURU/FREEDOM to UPENDO/LOVE
 moves 187 and merges 38.
+
+### Website shadows
+
+Three.js shadow maps in Chrome (ANGLE / Direct3D 11 on the RTX 3080 Ti), measured the same
+way as in Blender: linear light, with and without the sculpture, 2 render pixels per mask pixel.
+
+| Sculpture | Swahili IoU | English IoU | Seams | Controls |
+|---|---|---|---|---|
+| UPENDO / LOVE | 1.0000 | 1.0000 | none | rejected |
+| TUMAINI / HOPE | 1.0000 | 0.9986 | none | rejected |
+| UHURU / FREEDOM | 1.0000 | 0.9992 | none | rejected |
+| MAJI / WATER, built live in the browser | 0.9985 | 1.0000 | none | rejected |
+
+Browser shadows score higher than Cycles because a shadow map has no sun disc, so edges are
+hard. MAJI loses 60 pixels that its letters' overshoot cannot cast; the page says so.
 
 ### Earlier UPENDO / LOVE sculptures
 
@@ -110,7 +131,9 @@ rendered. The bright interior leaks of `scatter_overlap0` make it a kept failure
 | Plan a morph | `.venv\Scripts\python.exe -m lula morph <build dir> <build dir>` |
 | Measure real shadows | `scripts\validate_shadow.ps1 <artwork id> [-Variant name] [-Cases main,sun_0.25]` |
 | Gallery-corner stills and .blend | `scripts\corner_preview.ps1 <artwork id>` |
-| Web development | `scripts\web_dev.ps1`, Phase 6; the script stops with a message |
+| Website development server | `scripts\web_dev.ps1` |
+| Website tests, real-shadow check in Chrome, screenshots | `scripts\web_validate.ps1 [-Screens]` |
+| Copy verified artworks to the website | `.venv\Scripts\python.exe -m lula export-web <build dirs>` |
 | Experiments | `.venv\Scripts\python.exe experiments\<name>.py` |
 
 Executable paths can be set with `LULA_PYTHON` and `LULA_BLENDER`, or in an untracked
@@ -125,9 +148,9 @@ is missing shadow.
 
 ## Layout
 
-`engine/` reconstruction · `blender/` bpy scripts · `artworks/` configurations and the
+`engine/` reconstruction · `exhibition/` website (Vite, React, React Three Fiber) · `blender/` bpy scripts · `artworks/` configurations and the
 known-good fixture · `experiments/` benchmarks · `tests/` · `scripts/` PowerShell entry
-points · `docs/` · `renders/` local output. `exhibition/` (website) is added in Phase 6.
+points · `docs/` · `renders/` local output.
 
 Docs: [project](docs/PROJECT.md) · [architecture](docs/ARCHITECTURE.md) ·
 [mathematics](docs/MATH.md) · [decisions](docs/DECISIONS.md) · [progress](docs/PROGRESS.md)

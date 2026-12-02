@@ -1,10 +1,23 @@
 # Architecture
 
 ```
-config.json -> masks -> occupancy -> variants -> PLY, GLB, manifest.json -> [Blender] -> [film]
-                                                                         -> [website]
+config.json -> masks -> occupancy -> variants -> PLY, GLB, manifest.json -> Blender -> [film]
+                                                       |
+                                          lula export-web (verified only)
+                                                       v
+                                 exhibition/public/data -> website <- live: words -> TS engine
 ```
 Items in brackets are not built yet.
+
+| Website module | Responsibility |
+|---|---|
+| `exhibition/src/engine/sculpt.ts` | TypeScript port of the facet crystals; exact shadow self-check |
+| `exhibition/src/engine/rasterize.ts` | Words to masks with the browser's text renderer |
+| `exhibition/src/engine/morph.ts` | Hungarian matching for live morphs |
+| `exhibition/src/scene/` | Room, calibrated lights, pieces, morph playback |
+| `exhibition/src/validate/` | In-browser shadow measurement (`?validate=`) |
+| `exhibition/scripts/validate-web.mjs` | Drives installed Chrome, collects scores and screenshots |
+| `engine/lula/web.py` | Exports only artworks whose meshes and rendered shadows were accepted |
 
 | Module | Responsibility |
 |---|---|
@@ -32,7 +45,7 @@ through the world-to-mask matrix and shares no flips or transposes with it. Ever
 requires the two to agree.
 
 The engine and Blender's bundled Python stay separate and exchange files only. There is
-no backend service, cloud dependency or database.
+no backend service, cloud dependency or database. The website is static.
 
 ## Manifest, schema 0.1.0
 
