@@ -48,7 +48,14 @@ def main(argv=None) -> int:
     mor.add_argument("source", type=Path, help="build folder")
     mor.add_argument("target", type=Path, help="build folder")
     mor.add_argument("--variant", default="crystals")
+    web_p = sub.add_parser("export-web", help="copy verified artworks to exhibition/public/data")
+    web_p.add_argument("builds", nargs="+", type=Path, help="build folders, in gallery order")
     args = p.parse_args(argv)
+    if args.cmd == "export-web":
+        from . import web
+        index = web.export(args.builds)
+        print(f"exported {len(index['artworks'])} artworks and {len(index['morphs'])} morphs")
+        return 0
     if args.cmd == "morph":
         plan = morph.write(args.source, args.target, args.variant)
         print(f"{plan['source']} -> {plan['target']}: {plan['summary']}")
