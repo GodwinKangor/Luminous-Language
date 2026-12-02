@@ -214,8 +214,8 @@ function Exhibition({ index }: { index: Index }) {
       const lost = built.uncoverable.a + built.uncoverable.b
       const dark = Math.round(built.unlit ?? 0)
       setStatus((turned ? `The mirror turned itself to ${built.turn}° so its beam still fits the room. ` : '') + (built.set.verified ? '' :
-        `Built in your browser in ${Math.round(built.ms)} ms.` + (lost ? ` ${lost} pixels cannot be cast: some letters rise above or below every letter of the other word.` : '') +
-        (dark ? ` ${dark} pixels of the word of light stay dark: in those rows the shadow word has too little ink to catch enough light.` : '')))
+        `Built in your browser in ${Math.round(built.ms)} ms.` + (lost ? ` ${lost} ${lost === 1 ? 'pixel' : 'pixels'} cannot be cast: some letters rise above or below every letter of the other word.` : '') +
+        (dark ? ` ${dark} ${dark === 1 ? 'pixel' : 'pixels'} of the word of light ${dark === 1 ? 'stays' : 'stay'} dark: in those rows the shadow word has too little ink to catch enough light.` : '')))
     } catch (e) { if (id === request.current) setStatus(String(e)) }
   }, [index, room, morphTo])
 

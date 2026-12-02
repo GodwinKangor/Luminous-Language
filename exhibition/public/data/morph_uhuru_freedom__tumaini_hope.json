@@ -1,0 +1,1365 @@
+{
+ "source": "uhuru_freedom",
+ "target": "tumaini_hope",
+ "variant": "crystals",
+ "source_glb_sha256": "280370fee176026bae050237823e83676bdfad7a1a35c5876ee028c2b886b6f7",
+ "target_glb_sha256": "3eaa2c6093965383edf29963afe2f35ecb7e32a231b71e6e7234f1049fb04889",
+ "summary": {
+  "move": 198,
+  "merge": 27,
+  "split": 0,
+  "mean_distance_m": 0.5905
+ },
+ "moves": [
+  {
+   "from": "piece_000",
+   "to": "piece_001",
+   "kind": "move",
+   "distance_m": 0.1945668265660927
+  },
+  {
+   "from": "piece_001",
+   "to": "piece_023",
+   "kind": "move",
+   "distance_m": 0.5802208631202435
+  },
+  {
+   "from": "piece_002",
+   "to": "piece_046",
+   "kind": "move",
+   "distance_m": 0.49359016400248473
+  },
+  {
+   "from": "piece_003",
+   "to": "piece_003",
+   "kind": "move",
+   "distance_m": 0.3813299096582907
+  },
+  {
+   "from": "piece_004",
+   "to": "piece_026",
+   "kind": "move",
+   "distance_m": 0.5494144610401149
+  },
+  {
+   "from": "piece_005",
+   "to": "piece_047",
+   "kind": "move",
+   "distance_m": 0.35828584956707443
+  },
+  {
+   "from": "piece_006",
+   "to": "piece_007",
+   "kind": "move",
+   "distance_m": 0.15018738295875603
+  },
+  {
+   "from": "piece_007",
+   "to": "piece_006",
+   "kind": "move",
+   "distance_m": 0.11792476415070731
+  },
+  {
+   "from": "piece_008",
+   "to": "piece_049",
+   "kind": "move",
+   "distance_m": 0.2330906476030304
+  },
+  {
+   "from": "piece_010",
+   "to": "piece_009",
+   "kind": "move",
+   "distance_m": 0.12095970403402957
+  },
+  {
+   "from": "piece_011",
+   "to": "piece_052",
+   "kind": "move",
+   "distance_m": 0.4657587895037517
+  },
+  {
+   "from": "piece_012",
+   "to": "piece_100",
+   "kind": "move",
+   "distance_m": 0.5667947159245578
+  },
+  {
+   "from": "piece_013",
+   "to": "piece_012",
+   "kind": "move",
+   "distance_m": 1.0869251354164182
+  },
+  {
+   "from": "piece_014",
+   "to": "piece_011",
+   "kind": "move",
+   "distance_m": 0.158113883008419
+  },
+  {
+   "from": "piece_015",
+   "to": "piece_054",
+   "kind": "move",
+   "distance_m": 0.3487925601270759
+  },
+  {
+   "from": "piece_016",
+   "to": "piece_034",
+   "kind": "move",
+   "distance_m": 0.36955209375675346
+  },
+  {
+   "from": "piece_017",
+   "to": "piece_014",
+   "kind": "move",
+   "distance_m": 0.09708243919473808
+  },
+  {
+   "from": "piece_018",
+   "to": "piece_059",
+   "kind": "move",
+   "distance_m": 0.6616929046015233
+  },
+  {
+   "from": "piece_019",
+   "to": "piece_015",
+   "kind": "move",
+   "distance_m": 0.11718041645257991
+  },
+  {
+   "from": "piece_020",
+   "to": "piece_056",
+   "kind": "move",
+   "distance_m": 0.265494821041767
+  },
+  {
+   "from": "piece_021",
+   "to": "piece_016",
+   "kind": "move",
+   "distance_m": 0.1962937849245358
+  },
+  {
+   "from": "piece_022",
+   "to": "piece_017",
+   "kind": "move",
+   "distance_m": 0.5000562468362933
+  },
+  {
+   "from": "piece_023",
+   "to": "piece_088",
+   "kind": "move",
+   "distance_m": 0.6256696412644617
+  },
+  {
+   "from": "piece_024",
+   "to": "piece_085",
+   "kind": "move",
+   "distance_m": 0.4212555637614776
+  },
+  {
+   "from": "piece_026",
+   "to": "piece_019",
+   "kind": "move",
+   "distance_m": 0.3778971420902786
+  },
+  {
+   "from": "piece_028",
+   "to": "piece_040",
+   "kind": "move",
+   "distance_m": 0.2501249687656153
+  },
+  {
+   "from": "piece_029",
+   "to": "piece_065",
+   "kind": "move",
+   "distance_m": 0.967852003149242
+  },
+  {
+   "from": "piece_030",
+   "to": "piece_111",
+   "kind": "move",
+   "distance_m": 0.9653334915975931
+  },
+  {
+   "from": "piece_031",
+   "to": "piece_045",
+   "kind": "move",
+   "distance_m": 0.78092893402665
+  },
+  {
+   "from": "piece_032",
+   "to": "piece_024",
+   "kind": "move",
+   "distance_m": 0.34329287787543716
+  },
+  {
+   "from": "piece_033",
+   "to": "piece_116",
+   "kind": "move",
+   "distance_m": 0.5206966487312934
+  },
+  {
+   "from": "piece_034",
+   "to": "piece_048",
+   "kind": "move",
+   "distance_m": 0.5585024619462298
+  },
+  {
+   "from": "piece_035",
+   "to": "piece_094",
+   "kind": "move",
+   "distance_m": 0.7187923900543187
+  },
+  {
+   "from": "piece_036",
+   "to": "piece_005",
+   "kind": "move",
+   "distance_m": 0.2906673356261415
+  },
+  {
+   "from": "piece_037",
+   "to": "piece_027",
+   "kind": "move",
+   "distance_m": 0.8456136824815457
+  },
+  {
+   "from": "piece_038",
+   "to": "piece_074",
+   "kind": "move",
+   "distance_m": 0.6025051866996666
+  },
+  {
+   "from": "piece_040",
+   "to": "piece_033",
+   "kind": "move",
+   "distance_m": 0.8118035476640888
+  },
+  {
+   "from": "piece_042",
+   "to": "piece_079",
+   "kind": "move",
+   "distance_m": 0.17031221330251095
+  },
+  {
+   "from": "piece_043",
+   "to": "piece_031",
+   "kind": "move",
+   "distance_m": 0.5203124061561479
+  },
+  {
+   "from": "piece_044",
+   "to": "piece_036",
+   "kind": "move",
+   "distance_m": 0.4846196962567657
+  },
+  {
+   "from": "piece_045",
+   "to": "piece_038",
+   "kind": "move",
+   "distance_m": 0.3992649496261851
+  },
+  {
+   "from": "piece_047",
+   "to": "piece_037",
+   "kind": "move",
+   "distance_m": 0.286890658614044
+  },
+  {
+   "from": "piece_048",
+   "to": "piece_063",
+   "kind": "move",
+   "distance_m": 0.6434720273640496
+  },
+  {
+   "from": "piece_049",
+   "to": "piece_106",
+   "kind": "move",
+   "distance_m": 0.3516834514161847
+  },
+  {
+   "from": "piece_050",
+   "to": "piece_041",
+   "kind": "move",
+   "distance_m": 0.48104703512234664
+  },
+  {
+   "from": "piece_051",
+   "to": "piece_066",
+   "kind": "move",
+   "distance_m": 0.8651950647108432
+  },
+  {
+   "from": "piece_052",
+   "to": "piece_022",
+   "kind": "move",
+   "distance_m": 0.6847034029417413
+  },
+  {
+   "from": "piece_053",
+   "to": "piece_043",
+   "kind": "move",
+   "distance_m": 1.0771548170991945
+  },
+  {
+   "from": "piece_054",
+   "to": "piece_132",
+   "kind": "move",
+   "distance_m": 1.001851411138398
+  },
+  {
+   "from": "piece_055",
+   "to": "piece_091",
+   "kind": "move",
+   "distance_m": 0.35107869488193066
+  },
+  {
+   "from": "piece_056",
+   "to": "piece_114",
+   "kind": "move",
+   "distance_m": 0.55850805723821
+  },
+  {
+   "from": "piece_057",
+   "to": "piece_115",
+   "kind": "move",
+   "distance_m": 0.6945187182502713
+  },
+  {
+   "from": "piece_058",
+   "to": "piece_004",
+   "kind": "move",
+   "distance_m": 0.994189368279504
+  },
+  {
+   "from": "piece_059",
+   "to": "piece_002",
+   "kind": "move",
+   "distance_m": 0.26469321865132833
+  },
+  {
+   "from": "piece_060",
+   "to": "piece_070",
+   "kind": "move",
+   "distance_m": 0.4857790135442246
+  },
+  {
+   "from": "piece_061",
+   "to": "piece_163",
+   "kind": "move",
+   "distance_m": 0.6943432148440712
+  },
+  {
+   "from": "piece_062",
+   "to": "piece_008",
+   "kind": "move",
+   "distance_m": 0.6174595128427454
+  },
+  {
+   "from": "piece_063",
+   "to": "piece_028",
+   "kind": "move",
+   "distance_m": 0.42723676105878367
+  },
+  {
+   "from": "piece_064",
+   "to": "piece_075",
+   "kind": "move",
+   "distance_m": 0.5322123636294069
+  },
+  {
+   "from": "piece_065",
+   "to": "piece_119",
+   "kind": "move",
+   "distance_m": 0.5544366510251643
+  },
+  {
+   "from": "piece_066",
+   "to": "piece_029",
+   "kind": "move",
+   "distance_m": 0.24301491723760474
+  },
+  {
+   "from": "piece_067",
+   "to": "piece_053",
+   "kind": "move",
+   "distance_m": 0.10865656906050376
+  },
+  {
+   "from": "piece_069",
+   "to": "piece_077",
+   "kind": "move",
+   "distance_m": 0.09516433155337133
+  },
+  {
+   "from": "piece_070",
+   "to": "piece_010",
+   "kind": "move",
+   "distance_m": 0.5561530814443086
+  },
+  {
+   "from": "piece_071",
+   "to": "piece_101",
+   "kind": "move",
+   "distance_m": 0.41038092060913345
+  },
+  {
+   "from": "piece_072",
+   "to": "piece_102",
+   "kind": "move",
+   "distance_m": 0.3469600121051411
+  },
+  {
+   "from": "piece_073",
+   "to": "piece_058",
+   "kind": "move",
+   "distance_m": 0.7100044013948086
+  },
+  {
+   "from": "piece_075",
+   "to": "piece_083",
+   "kind": "move",
+   "distance_m": 0.08674675786448724
+  },
+  {
+   "from": "piece_076",
+   "to": "piece_064",
+   "kind": "move",
+   "distance_m": 1.1002414507734197
+  },
+  {
+   "from": "piece_078",
+   "to": "piece_127",
+   "kind": "move",
+   "distance_m": 0.8389763107501904
+  },
+  {
+   "from": "piece_079",
+   "to": "piece_021",
+   "kind": "move",
+   "distance_m": 0.7468642781657188
+  },
+  {
+   "from": "piece_080",
+   "to": "piece_176",
+   "kind": "move",
+   "distance_m": 0.9918732277866964
+  },
+  {
+   "from": "piece_081",
+   "to": "piece_067",
+   "kind": "move",
+   "distance_m": 0.7842074024134174
+  },
+  {
+   "from": "piece_082",
+   "to": "piece_068",
+   "kind": "move",
+   "distance_m": 0.20458800062564766
+  },
+  {
+   "from": "piece_083",
+   "to": "piece_093",
+   "kind": "move",
+   "distance_m": 0.5609924241912718
+  },
+  {
+   "from": "piece_084",
+   "to": "piece_025",
+   "kind": "move",
+   "distance_m": 0.39815982971666014
+  },
+  {
+   "from": "piece_085",
+   "to": "piece_092",
+   "kind": "move",
+   "distance_m": 0.6472345015525668
+  },
+  {
+   "from": "piece_086",
+   "to": "piece_117",
+   "kind": "move",
+   "distance_m": 0.17442763542512388
+  },
+  {
+   "from": "piece_087",
+   "to": "piece_050",
+   "kind": "move",
+   "distance_m": 0.48074161459145626
+  },
+  {
+   "from": "piece_088",
+   "to": "piece_073",
+   "kind": "move",
+   "distance_m": 0.4333950276595246
+  },
+  {
+   "from": "piece_090",
+   "to": "piece_120",
+   "kind": "move",
+   "distance_m": 0.2746019846978533
+  },
+  {
+   "from": "piece_091",
+   "to": "piece_145",
+   "kind": "move",
+   "distance_m": 0.2694902595642374
+  },
+  {
+   "from": "piece_092",
+   "to": "piece_146",
+   "kind": "move",
+   "distance_m": 0.6771862742259328
+  },
+  {
+   "from": "piece_094",
+   "to": "piece_035",
+   "kind": "move",
+   "distance_m": 0.7903994243418956
+  },
+  {
+   "from": "piece_096",
+   "to": "piece_104",
+   "kind": "move",
+   "distance_m": 0.41128609264112
+  },
+  {
+   "from": "piece_097",
+   "to": "piece_060",
+   "kind": "move",
+   "distance_m": 1.091403912399071
+  },
+  {
+   "from": "piece_098",
+   "to": "piece_061",
+   "kind": "move",
+   "distance_m": 0.5200600926816055
+  },
+  {
+   "from": "piece_099",
+   "to": "piece_039",
+   "kind": "move",
+   "distance_m": 0.7873531609131952
+  },
+  {
+   "from": "piece_100",
+   "to": "piece_018",
+   "kind": "move",
+   "distance_m": 0.47546030328514294
+  },
+  {
+   "from": "piece_101",
+   "to": "piece_129",
+   "kind": "move",
+   "distance_m": 0.48810859447463134
+  },
+  {
+   "from": "piece_102",
+   "to": "piece_107",
+   "kind": "move",
+   "distance_m": 0.45821665181440135
+  },
+  {
+   "from": "piece_103",
+   "to": "piece_128",
+   "kind": "move",
+   "distance_m": 0.8306511000414073
+  },
+  {
+   "from": "piece_104",
+   "to": "piece_156",
+   "kind": "move",
+   "distance_m": 0.5761293257594169
+  },
+  {
+   "from": "piece_106",
+   "to": "piece_089",
+   "kind": "move",
+   "distance_m": 0.9671769486500388
+  },
+  {
+   "from": "piece_107",
+   "to": "piece_158",
+   "kind": "move",
+   "distance_m": 1.0978871754419939
+  },
+  {
+   "from": "piece_108",
+   "to": "piece_000",
+   "kind": "move",
+   "distance_m": 0.8415239152870226
+  },
+  {
+   "from": "piece_109",
+   "to": "piece_135",
+   "kind": "move",
+   "distance_m": 0.8130267523273755
+  },
+  {
+   "from": "piece_110",
+   "to": "piece_113",
+   "kind": "move",
+   "distance_m": 0.4838646504963967
+  },
+  {
+   "from": "piece_111",
+   "to": "piece_136",
+   "kind": "move",
+   "distance_m": 0.8945180266489879
+  },
+  {
+   "from": "piece_112",
+   "to": "piece_071",
+   "kind": "move",
+   "distance_m": 0.5601897000124152
+  },
+  {
+   "from": "piece_113",
+   "to": "piece_072",
+   "kind": "move",
+   "distance_m": 0.29807717121577737
+  },
+  {
+   "from": "piece_114",
+   "to": "piece_141",
+   "kind": "move",
+   "distance_m": 0.9293445270727102
+  },
+  {
+   "from": "piece_115",
+   "to": "piece_076",
+   "kind": "move",
+   "distance_m": 0.7187184775696253
+  },
+  {
+   "from": "piece_116",
+   "to": "piece_051",
+   "kind": "move",
+   "distance_m": 0.46720578977576893
+  },
+  {
+   "from": "piece_118",
+   "to": "piece_122",
+   "kind": "move",
+   "distance_m": 0.4277338541663497
+  },
+  {
+   "from": "piece_119",
+   "to": "piece_080",
+   "kind": "move",
+   "distance_m": 0.6912533905884295
+  },
+  {
+   "from": "piece_120",
+   "to": "piece_078",
+   "kind": "move",
+   "distance_m": 0.4241240974054645
+  },
+  {
+   "from": "piece_121",
+   "to": "piece_124",
+   "kind": "move",
+   "distance_m": 0.18306419639022808
+  },
+  {
+   "from": "piece_122",
+   "to": "piece_013",
+   "kind": "move",
+   "distance_m": 0.4612076538827168
+  },
+  {
+   "from": "piece_123",
+   "to": "piece_126",
+   "kind": "move",
+   "distance_m": 0.39586140251355645
+  },
+  {
+   "from": "piece_124",
+   "to": "piece_086",
+   "kind": "move",
+   "distance_m": 0.5065693437230485
+  },
+  {
+   "from": "piece_126",
+   "to": "piece_062",
+   "kind": "move",
+   "distance_m": 0.22002840725688094
+  },
+  {
+   "from": "piece_127",
+   "to": "piece_150",
+   "kind": "move",
+   "distance_m": 0.4347556785138063
+  },
+  {
+   "from": "piece_128",
+   "to": "piece_131",
+   "kind": "move",
+   "distance_m": 0.6281819004078361
+  },
+  {
+   "from": "piece_129",
+   "to": "piece_020",
+   "kind": "move",
+   "distance_m": 0.355571722722716
+  },
+  {
+   "from": "piece_130",
+   "to": "piece_197",
+   "kind": "move",
+   "distance_m": 1.0136259171903608
+  },
+  {
+   "from": "piece_131",
+   "to": "piece_134",
+   "kind": "move",
+   "distance_m": 0.39956226048014104
+  },
+  {
+   "from": "piece_132",
+   "to": "piece_044",
+   "kind": "move",
+   "distance_m": 0.5197234841721124
+  },
+  {
+   "from": "piece_133",
+   "to": "piece_181",
+   "kind": "move",
+   "distance_m": 0.504789560113915
+  },
+  {
+   "from": "piece_134",
+   "to": "piece_160",
+   "kind": "move",
+   "distance_m": 0.534655262762839
+  },
+  {
+   "from": "piece_135",
+   "to": "piece_069",
+   "kind": "move",
+   "distance_m": 0.426526669740592
+  },
+  {
+   "from": "piece_137",
+   "to": "piece_095",
+   "kind": "move",
+   "distance_m": 0.34135758377396597
+  },
+  {
+   "from": "piece_139",
+   "to": "piece_144",
+   "kind": "move",
+   "distance_m": 0.4059864529759587
+  },
+  {
+   "from": "piece_140",
+   "to": "piece_118",
+   "kind": "move",
+   "distance_m": 0.40697051490249253
+  },
+  {
+   "from": "piece_141",
+   "to": "piece_098",
+   "kind": "move",
+   "distance_m": 0.9075860840713678
+  },
+  {
+   "from": "piece_144",
+   "to": "piece_032",
+   "kind": "move",
+   "distance_m": 0.4819232304008594
+  },
+  {
+   "from": "piece_145",
+   "to": "piece_190",
+   "kind": "move",
+   "distance_m": 0.8285340970654133
+  },
+  {
+   "from": "piece_146",
+   "to": "piece_103",
+   "kind": "move",
+   "distance_m": 0.2987996820614103
+  },
+  {
+   "from": "piece_147",
+   "to": "piece_170",
+   "kind": "move",
+   "distance_m": 0.3076219270468214
+  },
+  {
+   "from": "piece_148",
+   "to": "piece_081",
+   "kind": "move",
+   "distance_m": 0.22519436049777095
+  },
+  {
+   "from": "piece_149",
+   "to": "piece_171",
+   "kind": "move",
+   "distance_m": 0.2784106678990588
+  },
+  {
+   "from": "piece_150",
+   "to": "piece_149",
+   "kind": "move",
+   "distance_m": 0.21114272424121103
+  },
+  {
+   "from": "piece_151",
+   "to": "piece_152",
+   "kind": "move",
+   "distance_m": 0.3171848829941304
+  },
+  {
+   "from": "piece_152",
+   "to": "piece_153",
+   "kind": "move",
+   "distance_m": 0.5556358969685093
+  },
+  {
+   "from": "piece_153",
+   "to": "piece_173",
+   "kind": "move",
+   "distance_m": 0.9357350052231672
+  },
+  {
+   "from": "piece_154",
+   "to": "piece_042",
+   "kind": "move",
+   "distance_m": 0.5026430144744877
+  },
+  {
+   "from": "piece_155",
+   "to": "piece_090",
+   "kind": "move",
+   "distance_m": 0.6264034243201421
+  },
+  {
+   "from": "piece_156",
+   "to": "piece_138",
+   "kind": "move",
+   "distance_m": 0.7591483715322059
+  },
+  {
+   "from": "piece_157",
+   "to": "piece_157",
+   "kind": "move",
+   "distance_m": 0.8526026331181483
+  },
+  {
+   "from": "piece_158",
+   "to": "piece_178",
+   "kind": "move",
+   "distance_m": 0.7361852688012711
+  },
+  {
+   "from": "piece_159",
+   "to": "piece_137",
+   "kind": "move",
+   "distance_m": 0.3178541332120755
+  },
+  {
+   "from": "piece_160",
+   "to": "piece_182",
+   "kind": "move",
+   "distance_m": 0.6928473857928599
+  },
+  {
+   "from": "piece_161",
+   "to": "piece_096",
+   "kind": "move",
+   "distance_m": 0.46446878258931473
+  },
+  {
+   "from": "piece_162",
+   "to": "piece_142",
+   "kind": "move",
+   "distance_m": 0.29004310024546326
+  },
+  {
+   "from": "piece_163",
+   "to": "piece_140",
+   "kind": "move",
+   "distance_m": 0.7932212806020776
+  },
+  {
+   "from": "piece_164",
+   "to": "piece_184",
+   "kind": "move",
+   "distance_m": 0.45767756117161773
+  },
+  {
+   "from": "piece_165",
+   "to": "piece_187",
+   "kind": "move",
+   "distance_m": 0.14208272238382827
+  },
+  {
+   "from": "piece_166",
+   "to": "piece_143",
+   "kind": "move",
+   "distance_m": 0.4115595339680518
+  },
+  {
+   "from": "piece_167",
+   "to": "piece_099",
+   "kind": "move",
+   "distance_m": 0.23410734717218923
+  },
+  {
+   "from": "piece_170",
+   "to": "piece_057",
+   "kind": "move",
+   "distance_m": 0.8455175929571186
+  },
+  {
+   "from": "piece_171",
+   "to": "piece_055",
+   "kind": "move",
+   "distance_m": 0.4070396172364552
+  },
+  {
+   "from": "piece_172",
+   "to": "piece_082",
+   "kind": "move",
+   "distance_m": 0.7449916106910199
+  },
+  {
+   "from": "piece_173",
+   "to": "piece_125",
+   "kind": "move",
+   "distance_m": 0.534748772789616
+  },
+  {
+   "from": "piece_174",
+   "to": "piece_192",
+   "kind": "move",
+   "distance_m": 0.46884832302142265
+  },
+  {
+   "from": "piece_175",
+   "to": "piece_108",
+   "kind": "move",
+   "distance_m": 0.7854815402032056
+  },
+  {
+   "from": "piece_176",
+   "to": "piece_105",
+   "kind": "move",
+   "distance_m": 0.17932163840429305
+  },
+  {
+   "from": "piece_177",
+   "to": "piece_194",
+   "kind": "move",
+   "distance_m": 0.5860780664723773
+  },
+  {
+   "from": "piece_178",
+   "to": "piece_087",
+   "kind": "move",
+   "distance_m": 0.46046851140984674
+  },
+  {
+   "from": "piece_179",
+   "to": "piece_174",
+   "kind": "move",
+   "distance_m": 0.496890329952194
+  },
+  {
+   "from": "piece_181",
+   "to": "piece_177",
+   "kind": "move",
+   "distance_m": 1.002652731507774
+  },
+  {
+   "from": "piece_182",
+   "to": "piece_133",
+   "kind": "move",
+   "distance_m": 0.44003550993073287
+  },
+  {
+   "from": "piece_183",
+   "to": "piece_179",
+   "kind": "move",
+   "distance_m": 0.2604923223436729
+  },
+  {
+   "from": "piece_184",
+   "to": "piece_159",
+   "kind": "move",
+   "distance_m": 0.8548866883979421
+  },
+  {
+   "from": "piece_185",
+   "to": "piece_161",
+   "kind": "move",
+   "distance_m": 0.34994642447094676
+  },
+  {
+   "from": "piece_186",
+   "to": "piece_183",
+   "kind": "move",
+   "distance_m": 0.34122939498231947
+  },
+  {
+   "from": "piece_187",
+   "to": "piece_164",
+   "kind": "move",
+   "distance_m": 0.4702193637016664
+  },
+  {
+   "from": "piece_188",
+   "to": "piece_165",
+   "kind": "move",
+   "distance_m": 0.49307707308290066
+  },
+  {
+   "from": "piece_189",
+   "to": "piece_166",
+   "kind": "move",
+   "distance_m": 0.6794345075134173
+  },
+  {
+   "from": "piece_190",
+   "to": "piece_097",
+   "kind": "move",
+   "distance_m": 0.948330770353889
+  },
+  {
+   "from": "piece_191",
+   "to": "piece_188",
+   "kind": "move",
+   "distance_m": 0.2651532575700327
+  },
+  {
+   "from": "piece_192",
+   "to": "piece_030",
+   "kind": "move",
+   "distance_m": 0.5986912810455818
+  },
+  {
+   "from": "piece_193",
+   "to": "piece_168",
+   "kind": "move",
+   "distance_m": 1.0189823354700513
+  },
+  {
+   "from": "piece_194",
+   "to": "piece_147",
+   "kind": "move",
+   "distance_m": 0.2517563306056078
+  },
+  {
+   "from": "piece_196",
+   "to": "piece_172",
+   "kind": "move",
+   "distance_m": 0.4736164059658407
+  },
+  {
+   "from": "piece_197",
+   "to": "piece_084",
+   "kind": "move",
+   "distance_m": 0.733927789363504
+  },
+  {
+   "from": "piece_198",
+   "to": "piece_151",
+   "kind": "move",
+   "distance_m": 0.9561151865753412
+  },
+  {
+   "from": "piece_200",
+   "to": "piece_130",
+   "kind": "move",
+   "distance_m": 0.7946068210127574
+  },
+  {
+   "from": "piece_201",
+   "to": "piece_110",
+   "kind": "move",
+   "distance_m": 0.49812147112928207
+  },
+  {
+   "from": "piece_202",
+   "to": "piece_195",
+   "kind": "move",
+   "distance_m": 0.5631940163034408
+  },
+  {
+   "from": "piece_203",
+   "to": "piece_196",
+   "kind": "move",
+   "distance_m": 0.41867350047501245
+  },
+  {
+   "from": "piece_204",
+   "to": "piece_155",
+   "kind": "move",
+   "distance_m": 0.3181391205117662
+  },
+  {
+   "from": "piece_205",
+   "to": "piece_180",
+   "kind": "move",
+   "distance_m": 0.6314319044837696
+  },
+  {
+   "from": "piece_207",
+   "to": "piece_139",
+   "kind": "move",
+   "distance_m": 0.1392165579232586
+  },
+  {
+   "from": "piece_208",
+   "to": "piece_162",
+   "kind": "move",
+   "distance_m": 0.6681410779169319
+  },
+  {
+   "from": "piece_210",
+   "to": "piece_185",
+   "kind": "move",
+   "distance_m": 0.13259430606176115
+  },
+  {
+   "from": "piece_211",
+   "to": "piece_186",
+   "kind": "move",
+   "distance_m": 0.09778803607803961
+  },
+  {
+   "from": "piece_212",
+   "to": "piece_167",
+   "kind": "move",
+   "distance_m": 1.0155201868993056
+  },
+  {
+   "from": "piece_213",
+   "to": "piece_121",
+   "kind": "move",
+   "distance_m": 0.5001812171603407
+  },
+  {
+   "from": "piece_214",
+   "to": "piece_189",
+   "kind": "move",
+   "distance_m": 0.44281062543710464
+  },
+  {
+   "from": "piece_215",
+   "to": "piece_169",
+   "kind": "move",
+   "distance_m": 0.2901077386075733
+  },
+  {
+   "from": "piece_216",
+   "to": "piece_191",
+   "kind": "move",
+   "distance_m": 0.7414217760492338
+  },
+  {
+   "from": "piece_217",
+   "to": "piece_123",
+   "kind": "move",
+   "distance_m": 0.20923969508675933
+  },
+  {
+   "from": "piece_218",
+   "to": "piece_148",
+   "kind": "move",
+   "distance_m": 0.8129498754535852
+  },
+  {
+   "from": "piece_219",
+   "to": "piece_193",
+   "kind": "move",
+   "distance_m": 0.4190017899723106
+  },
+  {
+   "from": "piece_221",
+   "to": "piece_175",
+   "kind": "move",
+   "distance_m": 0.6472731262766902
+  },
+  {
+   "from": "piece_222",
+   "to": "piece_109",
+   "kind": "move",
+   "distance_m": 0.3964057264974866
+  },
+  {
+   "from": "piece_223",
+   "to": "piece_112",
+   "kind": "move",
+   "distance_m": 0.5686277341108156
+  },
+  {
+   "from": "piece_224",
+   "to": "piece_154",
+   "kind": "move",
+   "distance_m": 0.3170370640792648
+  },
+  {
+   "from": "piece_009",
+   "to": "piece_097",
+   "kind": "merge",
+   "distance_m": 1.0581912634301984
+  },
+  {
+   "from": "piece_025",
+   "to": "piece_017",
+   "kind": "merge",
+   "distance_m": 1.0705255718571138
+  },
+  {
+   "from": "piece_027",
+   "to": "piece_017",
+   "kind": "merge",
+   "distance_m": 1.2247882470043545
+  },
+  {
+   "from": "piece_039",
+   "to": "piece_097",
+   "kind": "merge",
+   "distance_m": 1.1475735270561096
+  },
+  {
+   "from": "piece_041",
+   "to": "piece_033",
+   "kind": "merge",
+   "distance_m": 1.034903377132378
+  },
+  {
+   "from": "piece_046",
+   "to": "piece_058",
+   "kind": "merge",
+   "distance_m": 1.1253499455724874
+  },
+  {
+   "from": "piece_068",
+   "to": "piece_012",
+   "kind": "merge",
+   "distance_m": 1.118039578905863
+  },
+  {
+   "from": "piece_074",
+   "to": "piece_058",
+   "kind": "merge",
+   "distance_m": 1.0380059007539413
+  },
+  {
+   "from": "piece_077",
+   "to": "piece_017",
+   "kind": "merge",
+   "distance_m": 1.158109990458592
+  },
+  {
+   "from": "piece_089",
+   "to": "piece_027",
+   "kind": "merge",
+   "distance_m": 1.078728997478051
+  },
+  {
+   "from": "piece_093",
+   "to": "piece_033",
+   "kind": "merge",
+   "distance_m": 0.8772720501646
+  },
+  {
+   "from": "piece_095",
+   "to": "piece_033",
+   "kind": "merge",
+   "distance_m": 1.1376126317864093
+  },
+  {
+   "from": "piece_105",
+   "to": "piece_111",
+   "kind": "merge",
+   "distance_m": 0.9922984682039978
+  },
+  {
+   "from": "piece_117",
+   "to": "piece_033",
+   "kind": "merge",
+   "distance_m": 0.8507974200713121
+  },
+  {
+   "from": "piece_125",
+   "to": "piece_151",
+   "kind": "merge",
+   "distance_m": 1.0905789746735448
+  },
+  {
+   "from": "piece_136",
+   "to": "piece_141",
+   "kind": "merge",
+   "distance_m": 1.108695742753619
+  },
+  {
+   "from": "piece_138",
+   "to": "piece_141",
+   "kind": "merge",
+   "distance_m": 0.9994811153793748
+  },
+  {
+   "from": "piece_142",
+   "to": "piece_033",
+   "kind": "merge",
+   "distance_m": 0.81765671280801
+  },
+  {
+   "from": "piece_143",
+   "to": "piece_033",
+   "kind": "merge",
+   "distance_m": 1.1336473217010663
+  },
+  {
+   "from": "piece_168",
+   "to": "piece_033",
+   "kind": "merge",
+   "distance_m": 1.2113886659532525
+  },
+  {
+   "from": "piece_169",
+   "to": "piece_189",
+   "kind": "merge",
+   "distance_m": 1.0781175724381822
+  },
+  {
+   "from": "piece_180",
+   "to": "piece_173",
+   "kind": "merge",
+   "distance_m": 0.9403323880415904
+  },
+  {
+   "from": "piece_195",
+   "to": "piece_189",
+   "kind": "merge",
+   "distance_m": 1.0984107838145065
+  },
+  {
+   "from": "piece_199",
+   "to": "piece_151",
+   "kind": "merge",
+   "distance_m": 1.1077736682192802
+  },
+  {
+   "from": "piece_206",
+   "to": "piece_180",
+   "kind": "merge",
+   "distance_m": 1.1169517670875497
+  },
+  {
+   "from": "piece_209",
+   "to": "piece_140",
+   "kind": "merge",
+   "distance_m": 1.0302366233055398
+  },
+  {
+   "from": "piece_220",
+   "to": "piece_060",
+   "kind": "merge",
+   "distance_m": 1.149426487427534
+  }
+ ]
+}

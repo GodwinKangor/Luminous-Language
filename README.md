@@ -149,6 +149,22 @@ rendered. The bright interior leaks of `scatter_overlap0` make it a kept failure
 Executable paths can be set with `LULA_PYTHON` and `LULA_BLENDER`, or in an untracked
 `config.local.json`: `{"python": "...", "blender": "..."}`.
 
+## Deploying the website
+
+The site is static and deploys to GitHub Pages through `.github/workflows/pages.yml` on every
+push to `main` that changes `exhibition/`. The workflow runs the website's tests, builds it and
+publishes `exhibition/dist`. It does not run Blender: the verified data in
+`exhibition/public/data` is produced locally and committed.
+
+1. After changing artworks: build, validate shadows, plan morphs, then run `lula export-web`
+   on the three build folders (`scripts\web_validate.ps1` does this and then checks real
+   shadows in Chrome).
+2. Commit `exhibition/public/data` with the code and push.
+3. Once only: repository Settings → Pages → Build and deployment → Source: **GitHub Actions**.
+
+The site is served at `https://<owner>.github.io/<repository>/`. All paths are relative, so any
+sub-path works.
+
 ## Regenerating assets
 
 `artworks/<id>/config.json` is the source. `reconstruct` writes masks, projections,

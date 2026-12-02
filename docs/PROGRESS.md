@@ -1,5 +1,17 @@
 # Progress
 
+## December 1, 2026: deployment set-up (GitHub Pages)
+
+| Command | Result |
+|---|---|
+| `npm run build` | 2.8 MB static site; scanned for user names, local paths and e-mail addresses: none |
+| Production build served from `/Luminous-Language/` and driven in Chrome | No console errors or failed requests; 8 of 8 images; all three setups, a morph and an in-page shadow check (IoU 1.0000) work |
+
+Added `.github/workflows/pages.yml` (Node 26.14.0; checkout v7, setup-node v7, configure-pages
+v6, upload-pages-artifact v5, deploy-pages v5). `exhibition/public/data` is now committed
+instead of ignored. Not yet live: it needs the artist's push and the one-time Pages setting,
+and the live site has not been checked yet.
+
 ## December 1, 2026: mirror pieces
 
 ### Commands run and results
